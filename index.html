@@ -1,0 +1,762 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FragMap protein localization</title>
+<meta name="claude:search" content="Interactive write-up of FragMap, a study of how much of a protein's location in the cell can be predicted from only a piece of its sequence. It opens with the problem, then lets you choose which part of the protein is kept and how much, compare ESM-2 language models with simple letter counting, and read a full pass and fail scorecard. Plain article layout with charts, toggles and a slider. Also described as a protein subcellular localization results page or a bioinformatics project report.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;500;600&family=Source+Serif+4:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+<style>
+/* Layout idea: a single reading column like a short journal article; figures use the wider column; one distinctive element, the protein strip. */
+:root{--bg:#fafbfc;--surface:#fff;--ink:#18202b;--ink2:#566170;--rule:#d9dee5;--wash:#eef1f5;--accent:#1f4e8c;--on-accent:#fff;--m-maj:#8a94a1;--m-base:#6b7480;--m-8:#5a8ac6;--m-35:#2c64a8;--m-150:#0f2c5a;--p-first:#8a2f6b;--p-last:#2a7b96;--p-mid:#a8780d;--p-scat:#5d6875;--held:#17685f;--failed:#b0430f;--open:#5d6875;--serif:"Source Serif 4",Georgia,"Times New Roman",serif;--sans:"Source Sans 3",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#11151b;--surface:#171c24;--ink:#e7ebf1;--ink2:#a3aebc;--rule:#2b3440;--wash:#1d242d;--accent:#8db8ee;--on-accent:#0d1520;--m-maj:#6b7684;--m-base:#9aa4b1;--m-8:#5f87bb;--m-35:#86aee0;--m-150:#c2daf6;--p-first:#e08bbf;--p-last:#69bad4;--p-mid:#dcae45;--p-scat:#9aa4b1;--held:#55bfae;--failed:#f2915a;--open:#9aa4b1;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#11151b;--surface:#171c24;--ink:#e7ebf1;--ink2:#a3aebc;--rule:#2b3440;--wash:#1d242d;--accent:#8db8ee;--on-accent:#0d1520;--m-maj:#6b7684;--m-base:#9aa4b1;--m-8:#5f87bb;--m-35:#86aee0;--m-150:#c2daf6;--p-first:#e08bbf;--p-last:#69bad4;--p-mid:#dcae45;--p-scat:#9aa4b1;--held:#55bfae;--failed:#f2915a;--open:#9aa4b1;color-scheme:dark}
+html{scroll-padding-top:4rem;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 1.125rem/1.62 var(--serif);text-rendering:optimizeLegibility}
+h1,h2,h3{font-family:var(--sans);font-weight:600;line-height:1.2;text-wrap:balance;margin:0}
+p{margin:0 0 1rem}
+a{color:var(--accent)}
+.prose{max-width:50rem}
+.prose p:last-child{margin-bottom:0}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.top{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--rule)}
+.top .in{max-width:74rem;margin:0 auto;padding:.7rem 1.25rem;display:flex;gap:1.75rem;align-items:baseline}
+.brand{font:600 1.1rem var(--sans);color:var(--ink);text-decoration:none}
+.top nav{min-width:0;display:flex;gap:1.15rem;overflow-x:auto;white-space:nowrap;font:500 .9rem var(--sans);scrollbar-width:none}
+.top nav::-webkit-scrollbar{display:none}
+.top nav a{color:var(--ink2);text-decoration:none}
+.top nav a:hover{color:var(--ink)}
+.top .gh{margin-left:auto;flex:none;font:500 .9rem var(--sans);color:var(--accent);text-decoration:none}
+.top .gh:hover{text-decoration:underline}
+.by{font:500 .95rem var(--sans);color:var(--ink2);margin:1.1rem 0 0}
+main{max-width:74rem;margin:0 auto;padding:0 1.25rem 4rem}
+.intro{padding:3.25rem 0 .5rem}
+.intro h1{font-size:clamp(1.9rem,4.6vw,2.9rem);letter-spacing:-.01em;max-width:30ch}
+.lead{font:400 1.3rem/1.5 var(--serif);color:var(--ink2);max-width:46rem;margin:1.1rem 0 0}
+section{margin-top:3.75rem;padding-top:2rem;border-top:1px solid var(--rule)}
+section.first{border-top:0;margin-top:2rem;padding-top:0}
+h2{font-size:1.6rem;margin-bottom:1rem}
+h3{font-size:1.05rem;margin:1.8rem 0 .5rem}
+@media (min-width:64rem){section{display:grid;grid-template-columns:13rem minmax(0,1fr);column-gap:2.75rem}section>h2{grid-column:1;grid-row:1/span 60;align-self:start;position:sticky;top:4.75rem;margin:0;font-size:1.3rem;line-height:1.25}section>*:not(h2){grid-column:2;min-width:0}}
+.sub{font:400 .875rem/1.5 var(--sans);color:var(--ink2);margin:.5rem 0 0}
+.err{font:400 .95rem var(--sans);color:var(--failed)}
+code{font:.9em ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+.sr{position:absolute;left:-9999px}
+</style>
+<a class="sr" href="#problem">Skip to the problem</a>
+<header class="top"><div class="in">
+<a class="brand" href="#top">FragMap</a>
+<nav aria-label="Sections"><a href="#problem">Problem</a><a href="#data">Data</a><a href="#explorer">Explorer</a><a href="#ends">Ends</a><a href="#signals">Signals</a><a href="#checks">Checks</a><a href="#unsure">Uncertainty</a><a href="#scorecard">Scorecard</a><a href="#limits">Limits</a></nav>
+<a class="gh" href="https://github.com/Ishaan786/fragmap-protein-localization">GitHub</a>
+</div></header>
+<main id="top">
+<noscript><p class="err">The charts on this page need JavaScript.</p></noscript>
+
+<div class="intro">
+<h1>Where in a protein is the information?</h1>
+<p class="lead">FragMap measures how much of a protein's location in the cell can be read from a piece of its sequence. It compares a protein language model, ESM-2 at three sizes, with simple letter counting on 19,129 proteins.</p>
+<p class="by">Ishaan Gupta</p>
+</div>
+
+<style>
+.controls{display:flex;flex-wrap:wrap;gap:1rem 1.75rem;align-items:flex-end}
+.ctl{display:flex;flex-direction:column;gap:.35rem;min-width:0}
+.ctl[hidden]{display:none}
+.ctl-l{font:500 .8125rem var(--sans);color:var(--ink2)}
+.seg{display:flex;flex-wrap:wrap;gap:.35rem}
+.seg button{font:500 .875rem var(--sans);color:var(--ink);background:var(--surface);border:1px solid var(--rule);border-radius:6px;padding:.38rem .7rem;cursor:pointer;display:inline-flex;align-items:center;gap:.45rem}
+.seg button:hover{border-color:var(--ink2)}
+.seg button[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
+.seg.chips button[aria-pressed="false"]{color:var(--ink2)}
+.seg.chips svg{flex:none}
+.seg.chips button[aria-pressed="true"] svg [style]{fill:var(--on-accent)!important;stroke:var(--accent)!important}
+.widget{background:var(--surface);border:1px solid var(--rule);border-radius:6px;padding:1.1rem 1.2rem 1.2rem;margin:1.5rem 0 0}
+.fig{position:relative;margin-top:1rem;min-height:3rem}
+.fig svg.chart{display:block;max-width:100%}
+.chart text{font:400 12px var(--sans);fill:var(--ink2)}
+.chart .rl{font-size:13px;fill:var(--ink)}
+.chart .rs{font-size:11.5px}
+.chart .vl{fill:var(--ink);font-size:12px;font-variant-numeric:tabular-nums}
+.chart .grid{stroke:var(--rule);stroke-width:1}
+.chart .sep{stroke:var(--wash);stroke-width:1}
+.chart .zero{stroke:var(--ink2);stroke-width:1}
+.chart .wh{stroke:var(--ink);stroke-width:1.2}
+.chart .ref{stroke:var(--ink2);stroke-width:1;stroke-dasharray:4 4}
+.chart .tick{stroke:var(--ink);stroke-width:2}
+.chart .hv{stroke:var(--ink2);stroke-width:1;display:none}
+.chart .guide{stroke:var(--accent);stroke-width:1.5}
+.chart .gl{fill:var(--accent);font-weight:600}
+.legend{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:.3rem 1.2rem;font:400 .8125rem var(--sans);color:var(--ink2)}
+.legend li{display:flex;align-items:center;gap:.4rem}
+#tip{position:fixed;display:none;z-index:20;max-width:19rem;background:var(--ink);color:var(--bg);font:400 .8125rem/1.4 var(--sans);padding:.4rem .6rem;border-radius:4px;pointer-events:none;white-space:pre-line;font-variant-numeric:tabular-nums}
+.tbl-wrap{overflow-x:auto;margin-top:1rem}
+.tbl{border-collapse:collapse;font:400 .875rem var(--sans);font-variant-numeric:tabular-nums;min-width:100%}
+.tbl th{font-weight:500;color:var(--ink2);text-align:left;padding:.35rem .9rem .35rem 0;border-bottom:1px solid var(--rule);white-space:nowrap}
+.tbl td{padding:.4rem .9rem .4rem 0;border-bottom:1px solid var(--wash);vertical-align:top}
+.tbl td.num,.tbl th.num{text-align:right}
+.tbl .flag{color:var(--failed);font-weight:600}
+</style>
+
+<section id="problem" class="first">
+<h2>The problem</h2>
+<div class="prose">
+<p>Every protein has to be in the right place in the cell to work. A cell has a nucleus, mitochondria, a surface membrane and several other compartments, and a protein in the wrong one may not work at all. Where a protein ends up is written in its amino acid sequence. Most proteins carry a short stretch of letters that works like a postal address label. The cell reads it and delivers the protein to the right place. Scientists call this a sorting signal. Some are only a few letters long and some a few dozen, and many sit at the start or the end of the protein.</p>
+<p>Some of these stretches are well known. Choose one to see where it sits in the chain and where it sends the protein.</p>
+</div>
+<style>
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(13rem,1fr));gap:.9rem 1.5rem;margin:1rem 0 0;font-family:var(--sans)}
+.facts dt{font-size:.8125rem;color:var(--ink2);font-weight:500}
+.facts dd{margin:.15rem 0 0;font-size:.95rem;line-height:1.45}
+.ends{display:flex;justify-content:space-between;font:400 .75rem var(--sans);color:var(--ink2);margin-top:.3rem}
+.bigstrip{display:block;width:100%;height:26px;margin-top:1.1rem;border-radius:3px}
+.bigstrip .track{fill:var(--wash)}
+</style>
+<div class="widget" id="sig" data-needs-data>
+<div class="controls" id="sig-ctl"></div>
+<div id="sig-out" aria-live="polite"></div>
+</div>
+<div class="prose" style="margin-top:1.5rem">
+<p>Localization predictors usually read the whole sequence. Real sequence data is often incomplete: gene models get truncated, metagenomic assemblies break and start codons are called wrongly. A predictor used on such pieces needs to say how much of a protein it requires, and when it should not answer.</p>
+<p>FragMap asks which piece of a protein carries the most information about its location, how much of it is enough, and where a language model does worse than counting letters. The predictions were written down before any language-model result existed, and the scorecard near the end shows which of them held.</p>
+</div>
+</section>
+
+<section id="data">
+<h2>The data and the models</h2>
+<div class="prose">
+<p>The locations (cell compartments) come from DeepLoc 2.0, a public collection of proteins with known locations. Proteins were kept if they have a single known location, are 41 to 1,000 letters long, and use only the 20 standard amino acids (the letters). That leaves 19,129 proteins.</p>
+<p>They were then divided into five groups using letter similarity only, not location. Close relatives, meaning proteins whose letters are very alike, are kept together in the same group. Proteins from two different groups are at most 30% similar. This stops a model from scoring well just by remembering a close relative it has already seen. Every score on this page comes from learning on four groups and testing on the fifth, repeated five times so that each group is the test group once.</p>
+</div>
+<div class="widget" data-needs-data>
+<h3 style="margin-top:0">Proteins per compartment</h3>
+<div class="fig" id="cls-fig"></div>
+</div>
+<div class="prose" style="margin-top:1.5rem">
+<p>A piece is cut from a complete protein and shown to the model on its own. There are four kinds of piece, drawn here with 30% of the chain kept. The first part is the start of the chain, also called the N-terminal end, and the last part is its end.</p>
+</div>
+<div class="widget" data-needs-data><div id="piece-demo"></div></div>
+<div class="prose" style="margin-top:1.5rem">
+<p>Six models read the pieces, in two families of three.</p>
+<p style="margin-bottom:.4rem"><b>Letter counting</b></p>
+<ul class="lst" style="margin-bottom:1.1rem">
+<li><b>B1</b> counts how often each of the 20 amino acids (the letters) appears in the piece.</li>
+<li><b>B2</b> does everything B1 does, plus how often each pair of neighbouring letters appears.</li>
+<li><b>B3</b> does everything B2 does, plus the exact letter counts for the first 30 and last 30 letters.</li>
+</ul>
+<p style="margin-bottom:.4rem"><b>ESM-2, a protein language model from Meta AI</b></p>
+<ul class="lst" style="margin-bottom:1.1rem">
+<li><b>ESM-2 8M</b> is the smallest size, with 8 million adjustable numbers (called parameters).</li>
+<li><b>ESM-2 35M</b> is the medium size, with 35 million.</li>
+<li><b>ESM-2 150M</b> is the largest size, with 150 million.</li>
+</ul>
+<p>ESM-2 was trained by its authors on millions of proteins, so it already knows what protein sequences look like. Here it is used &ldquo;frozen&rdquo;: it is only run and never trained further. Each piece goes in, and out comes one list of numbers that describes it, averaged over the letters in the piece.</p>
+<p>All six models use the same last step. A simple classifier looks at the numbers and picks one of the ten locations. It practises on whole proteins and is then tested on pieces.</p>
+<p>Scores are macro-F1, the average of the F1 scores of the ten compartments, so a rare compartment counts as much as a common one. A score of 1 is perfect. Always guessing the commonest compartment gives 0.039.</p>
+</div>
+</section>
+
+<section id="whole">
+<h2>Whole proteins first</h2>
+<div class="prose">
+<p>ESM-2 beats letter counting on whole proteins at every size. Macro-F1 is 0.530, 0.580 and 0.621 for the 8M, 35M and 150M models, against 0.362 for the best counting baseline. Accuracy is 0.621, 0.665 and 0.706 against 0.434.</p>
+</div>
+<div class="widget" data-needs-data>
+<div class="controls" id="wh-ctl"></div>
+<div class="fig" id="wh-fig"></div>
+<p class="sub">Bars show the score on all 19,129 proteins. Whiskers are 95% bootstrap intervals over proteins.</p>
+</div>
+</section>
+
+<section id="explorer">
+<h2>What a piece can tell you</h2>
+<div class="prose">
+<p>Choose what to compare and move the slider to change how much of the protein is kept. The strips show which residues the model gets to see. The chart shows the score at every share kept, and at 100% the piece is the whole protein.</p>
+</div>
+<style>
+.srows{display:grid;gap:.6rem;margin:1.25rem 0 0}
+.srow,.shead{display:grid;grid-template-columns:11.5rem 1fr 11rem;gap:1rem;align-items:center}
+.slab{display:flex;align-items:center;gap:.5rem;font:500 .9rem var(--sans)}
+.sval{font:400 .85rem var(--sans);font-variant-numeric:tabular-nums;color:var(--ink2)}
+.sval b{color:var(--ink);font-weight:600;font-size:1rem;margin-right:.4rem}
+.strip{display:block;width:100%;height:14px;border-radius:2px}
+.strip .track{fill:var(--wash)}
+.shead{font:400 .75rem var(--sans);color:var(--ink2)}
+.shead .mid{display:flex;justify-content:space-between}
+.slider{min-width:15rem;flex:1 1 15rem;max-width:26rem}
+.slider .row{display:flex;align-items:center;gap:.9rem}
+.slider input{flex:1;accent-color:var(--accent);margin:0}
+.slider output{font:600 1rem var(--sans);min-width:2.8rem;text-align:right;font-variant-numeric:tabular-nums}
+@media (max-width:640px){.srow{grid-template-columns:1fr auto;gap:.3rem .8rem}.srow .sstrip{grid-column:1/-1;grid-row:2}.shead{grid-template-columns:1fr}.shead span:first-child,.shead span:last-child{display:none}}
+</style>
+<div class="widget" id="exp" data-needs-data>
+<div class="controls" id="exp-ctl"></div>
+<div class="srows" id="exp-rows"></div>
+<p class="sub" id="exp-len"></p>
+<div class="fig" id="exp-fig"></div>
+<p class="sub">Shaded bands are 95% bootstrap intervals over proteins. Hover over the chart for the exact values. Letter counting shows whichever of B1, B2 and B3 scored highest at each point. The tooltip says which.</p>
+</div>
+<div class="prose" style="margin-top:1.5rem">
+<p>With 30% of the protein kept, the first part scores 0.370, 0.404 and 0.455 for the three ESM-2 sizes. The last part scores 0.286, 0.306 and 0.354, and the middle 0.267, 0.290 and 0.321. At 20% and 30% kept the first part beats the last part and the middle at every size, and in each of the five test groups.</p>
+<p>Counting letters over a piece cannot tell the first part from the last. The difference between them at 30% kept is +0.005 [−0.003, +0.012] for B1. B3, which also counts letters in the first and last 30 residues, separates them by +0.080 [+0.072, +0.087]. For ESM-2 150M the difference is +0.101 [+0.091, +0.112].</p>
+<p>Scattered residues are the exception. With 20% to 50% kept, ESM-2 150M scores below the best counting baseline by 0.019 to 0.049, and at 30% kept it scores 0.179 against 0.227 for B3. A plausible reason, not tested directly, is that the classifiers were trained on whole proteins only. In a separate experiment on the 35M model, training the classifier on pieces as well raised its score on scattered pieces at 50% kept from 0.265 to 0.327.</p>
+</div>
+</section>
+
+<section id="how-much">
+<h2>How much of the protein is enough</h2>
+<div class="prose">
+<p>L90 is the smallest share of the protein at which a model reaches 90% of its own whole-protein score. A smaller value means less of the protein is needed. Dots are estimates and whiskers are 95% intervals.</p>
+</div>
+<div class="widget" data-needs-data>
+<div class="fig" id="l90-fig"></div>
+</div>
+<div class="prose" style="margin-top:1.5rem">
+<p>For the first part, L90 falls as the model grows: 0.631 [0.600, 0.657] at 8M, 0.612 [0.583, 0.640] at 35M and 0.567 [0.541, 0.595] at 150M. The last part needs 0.935 [0.931, 0.939] of the protein at 150M.</p>
+</div>
+<details class="more" id="size-details">
+<summary>Model size, paired differences (exploratory)</summary>
+<div id="size-body" data-needs-data></div>
+</details>
+</section>
+
+<section id="ends">
+<h2>The two ends of the chain</h2>
+<div class="prose">
+<p>Several known signals sit at the ends of the chain, so this view keeps a fixed number of residues from one end instead of a share of the protein. The first residues are more informative than the last ones at every length.</p>
+</div>
+<div class="widget" id="kc" data-needs-data>
+<div class="controls" id="kc-ctl"></div>
+<div class="fig" id="kc-fig"></div>
+<p class="sub">Proteins shorter than k residues are left out of that point, so the number of proteins falls for large k. Hover for the count.</p>
+</div>
+<div class="prose" style="margin-top:1.5rem">
+<p>The next view shows which compartments can be recognised from the ends. Recall is the share of the proteins in a compartment that the model assigns to it. The tick marks recall for the whole protein.</p>
+</div>
+<div class="widget" id="pc" data-needs-data>
+<div class="controls" id="pc-ctl"></div>
+<div class="fig" id="pc-fig"></div>
+</div>
+<div class="prose" style="margin-top:1.5rem">
+<p>From the first 30 residues, ESM-2 150M finds mitochondrial, plastid and extracellular proteins far more often than from the last 30. The first-minus-last differences in recall are +0.339, +0.189 and +0.398. Peroxisome, cell membrane, lysosome or vacuole, and Golgi proteins are almost never recognised from 30 residues at either end: recall stays at or below 0.042 at 150M. Peroxisome recall is 0 of 216 from the first 10 residues and 0 of 216 from the last 10, so the pre-registered comparison for that compartment could not be made.</p>
+</div>
+</section>
+
+<section id="signals">
+<h2>Hiding the signal</h2>
+<div class="prose">
+<p>The model is never given any annotation of sorting signals. Annotations are used only to grade it. For proteins with a curated signal, the signal is edited and the probability the model gives to the correct compartment is compared before and after. The same edit is made to a random block of the same length elsewhere in the protein. If the annotated stretch matters, editing it should cost more than editing the random block.</p>
+</div>
+<div class="widget" id="hd" data-needs-data>
+<div class="controls" id="hd-ctl"></div>
+<div class="fig" id="hd-fig"></div>
+<div class="tbl-wrap" id="hd-tbl"></div>
+</div>
+<div class="prose" style="margin-top:1.5rem">
+<p>Deleting a signal peptide or a mitochondrial transit peptide costs far more than deleting a random block, at every size. The peroxisomal signal is the weak case: the difference is +0.002 [−0.007, +0.013] at 8M, where the interval includes 0. One failing cell is enough to fail the pre-registered hypothesis, so it is recorded as failed. The signal-peptide effect shrinks with model size (+0.324, +0.276, +0.136) while the mitochondrial one grows (+0.308, +0.474, +0.543).</p>
+<p>Letter counting reacts to these edits as well, so the test shows which stretches the answer depends on. It does not show that a model has learned the signals.</p>
+</div>
+</section>
+
+<section id="checks">
+<h2>Checks on the first-part result</h2>
+<div class="prose">
+<p>The first part could score well for reasons other than what it contains. These variations test three such reasons, using the first or last part at the share kept you choose.</p>
+</div>
+<div class="widget" id="vc" data-needs-data>
+<div class="controls" id="vc-ctl"></div>
+<div class="fig" id="vc-fig"></div>
+<dl class="facts" style="margin-top:1.1rem">
+<div><dt>Without its first residue</dt><dd>Removes the start methionine that almost every protein begins with.</dd></div>
+<div><dt>With M added</dt><dd>Puts a methionine in front of the last part.</dd></div>
+<div><dt>Read inside the whole protein</dt><dd>The whole protein goes through the model and only the positions of the piece are averaged.</dd></div>
+</dl>
+</div>
+<div class="prose" style="margin-top:1.5rem">
+<p>Removing the first residue changes little. At 150M the first part without it still scores above the last part by +0.065 [+0.055, +0.075] at 20% kept and +0.079 [+0.069, +0.089] at 30%. Adding an M in front of the last part does not close the gap. A piece read inside the whole protein scores higher than the same piece alone: for the first 20%, by +0.108, +0.110 and +0.121 at the three sizes.</p>
+</div>
+<h3>Does order matter?</h3>
+<div class="widget" data-needs-data>
+<div class="fig" id="ord-fig"></div>
+</div>
+<div class="prose" style="margin-top:1.5rem">
+<p>Shuffling the letters of whole proteins keeps their composition and destroys their order. Real minus shuffled is +0.332 [+0.323, +0.342], +0.397 [+0.388, +0.406] and +0.453 [+0.443, +0.462] at the three sizes. Shuffled proteins still score above twice the always-commonest baseline of 0.078.</p>
+</div>
+</section>
+
+<section id="unsure">
+<h2>Knowing when not to answer</h2>
+<div class="prose">
+<p>A short piece often cannot be classified with confidence. Instead of one answer, the model can return a list of compartments that contains the right one at least 90% of the time. This is split conformal prediction. Coverage is the share of pieces whose list contained the right compartment, and the target is 0.90. Short pieces need longer lists, so the cutoff has to depend on the length of the piece.</p>
+</div>
+<div class="widget" id="un" data-needs-data>
+<div class="controls" id="un-ctl"></div>
+<div class="fig" id="un-fig"></div>
+<p class="sub" id="un-note"></p>
+</div>
+<div class="prose" style="margin-top:1.5rem">
+<p>With a cutoff set for each piece length, coverage stays between 0.894 and 0.902 at 150M. One cutoff for all lengths ranges from 0.594 to 0.967. A cutoff set on whole proteins and applied to pieces is worse still, with lowest coverage of 0.630, 0.526 and 0.341 at the three sizes. The pre-registered hypothesis about this failed by a margin of 0.008 at 8M, as the scorecard explains.</p>
+</div>
+</section>
+
+<section id="scorecard">
+<h2>Scorecard</h2>
+<div class="prose">
+<p>Eleven hypotheses, and the rule for judging each, were written down and committed to a public repository (commit 262e5b5) before any ESM-2 result existed. The file's SHA-256 starts with 6500a50a. The verdicts follow those rules as written. A failed verdict is final, because one failing cell is enough. Not decided means no part of the rule failed and one part could not be shown.</p>
+</div>
+<style>
+.sc-wrap{margin-top:1.25rem}
+#sc-ctl{margin-top:1.25rem}
+.sc-list{margin-top:1rem;border-bottom:1px solid var(--rule)}
+.sc-row{border-top:1px solid var(--rule)}
+.sc-row[hidden]{display:none}
+.sc-row summary{display:grid;grid-template-columns:3rem 1fr auto 1rem;gap:.4rem 1rem;align-items:baseline;padding:.85rem 0;cursor:pointer;list-style:none}
+.sc-row summary::-webkit-details-marker{display:none}
+.sc-row summary::after{content:"";width:.45rem;height:.45rem;border-right:2px solid var(--ink2);border-bottom:2px solid var(--ink2);transform:rotate(45deg);align-self:center;margin-top:-.2rem}
+.sc-row[open] summary::after{transform:rotate(-135deg);margin-top:.2rem}
+.sc-id{font:600 .95rem var(--sans)}
+.sc-pred{font:400 1rem/1.45 var(--serif)}
+.sc-body{padding:0 0 1.1rem 4rem;max-width:54rem}
+.sc-body p{font-size:.98rem;margin:0 0 .7rem}
+.sc-body .nums{font:400 .9rem/1.55 var(--sans);color:var(--ink2);font-variant-numeric:tabular-nums}
+.pill{display:inline-flex;align-items:center;gap:.35rem;font:600 .8125rem var(--sans);padding:.12rem .6rem .12rem .45rem;border-radius:999px;border:1px solid currentColor;white-space:nowrap}
+.pill.held{color:var(--held)}.pill.failed{color:var(--failed)}.pill.open{color:var(--open)}
+@media (max-width:640px){.sc-row summary{grid-template-columns:2.6rem 1fr 1rem}.sc-row summary .pill{grid-column:2;justify-self:start;grid-row:2}.sc-row summary::after{grid-column:3;grid-row:1}.sc-body{padding-left:0}}
+</style>
+<div class="controls" id="sc-ctl"></div>
+<div class="sc-list" id="sc-list" data-needs-data></div>
+</section>
+
+<section id="limits">
+<h2>Limits and what can be claimed</h2>
+<style>
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(18rem,1fr));gap:1.5rem 3rem;margin-top:1.5rem}
+.lst{margin:0;padding-left:1.1rem;font-size:1rem}
+.lst li{margin:0 0 .7rem;max-width:46rem}
+.more{margin-top:1.5rem;border-top:1px solid var(--rule);padding-top:.9rem}
+.more summary{font:500 .95rem var(--sans);cursor:pointer;color:var(--accent)}
+.gal{display:grid;gap:1.75rem;margin-top:1.25rem}
+.gal figure{margin:0}
+.gal img{display:block;max-width:100%;height:auto;border:1px solid var(--rule);background:#fff}
+.gal figcaption{font:400 .875rem/1.45 var(--sans);color:var(--ink2);margin-top:.4rem}
+.refs{padding-left:1.1rem;font-size:.95rem}
+.refs li{margin-bottom:.5rem;max-width:50rem}
+</style>
+<h3 style="margin-top:1.5rem">Limits</h3>
+<ul class="lst" id="lim-list" data-needs-data></ul>
+<div class="cols">
+<div><h3 style="margin-top:0">What the results support</h3><ul class="lst" id="can-list" data-needs-data></ul></div>
+<div><h3 style="margin-top:0">What they do not support</h3><ul class="lst" id="cant-list" data-needs-data></ul></div>
+</div>
+</section>
+
+<section id="method">
+<h2>Method and sources</h2>
+<div class="prose">
+<p>Every number on this page is read from the saved result files of the project. The design, code and text were developed with an AI assistant (Claude, Anthropic), and all numbers can be regenerated from the saved files. Results are as of 26 December 2026.</p>
+<p>Code, saved results and the pre-registered hypotheses are in the <a href="https://github.com/Ishaan786/fragmap-protein-localization">project repository on GitHub</a>.</p>
+</div>
+<h3>References</h3>
+<ul class="refs">
+<li>Thumuluri V, Almagro Armenteros JJ, Johansen AR, Nielsen H, et al. DeepLoc 2.0: multi-label subcellular localization prediction using protein language models. Nucleic Acids Research 50(W1):W228-W234, 2022. <a href="https://doi.org/10.1093/nar/gkac278">doi:10.1093/nar/gkac278</a></li>
+<li>Lin Z, Akin H, Rao R, et al. Evolutionary-scale prediction of atomic-level protein structure with a language model. Science 379(6637):1123-1130, 2023. <a href="https://doi.org/10.1126/science.ade2574">doi:10.1126/science.ade2574</a></li>
+<li>Angelopoulos AN, Bates S. A gentle introduction to conformal prediction and distribution-free uncertainty quantification. <a href="https://arxiv.org/abs/2107.07511">arXiv:2107.07511</a></li>
+</ul>
+<details class="more">
+<summary>Static figures from the written report</summary>
+<div class="gal">
+<figure><img loading="lazy" src="figures/fig1_information_map.png" alt="Figure 1, information map: macro-F1 against the share of the protein kept, by kind of piece and model"><figcaption>Figure 1. Information map.</figcaption></figure>
+<figure><img loading="lazy" src="figures/fig2_L90.png" alt="Figure 2, L90: share of the protein needed to reach 90% of the whole-protein score"><figcaption>Figure 2. L90.</figcaption></figure>
+<figure><img loading="lazy" src="figures/fig3_absolute_length.png" alt="Figure 3, pieces of fixed length taken from the first or last residues"><figcaption>Figure 3. Pieces of fixed length.</figcaption></figure>
+<figure><img loading="lazy" src="figures/fig4_hide_the_clue.png" alt="Figure 4, effect of editing annotated sorting signals compared with random blocks"><figcaption>Figure 4. Hiding the signal.</figcaption></figure>
+<figure><img loading="lazy" src="figures/fig5_biology_check.png" alt="Figure 5, per-compartment recall from the first and last residues"><figcaption>Figure 5. Biology check.</figcaption></figure>
+<figure><img loading="lazy" src="figures/fig6_not_sure.png" alt="Figure 6, coverage of prediction sets by piece length"><figcaption>Figure 6. Knowing when not to answer.</figcaption></figure>
+<figure><img loading="lazy" src="figures/fig7_simple_fix.png" alt="Figure 7, training the classifier on pieces as well as whole proteins, 35M only"><figcaption>Figure 7. Simple fix (35M only).</figcaption></figure>
+<figure><img loading="lazy" src="figures/fig8_settle.png" alt="Figure 8, settling analysis at 150M, exploratory"><figcaption>Figure 8. Settling (150M, exploratory).</figcaption></figure>
+</div>
+</details>
+</section>
+</main>
+<div id="tip" role="tooltip"></div>
+
+<script>
+(function(){
+'use strict';
+const $=(s,r=document)=>r.querySelector(s), $$=(s,r=document)=>Array.from(r.querySelectorAll(s));
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const MINUS='\u2212';
+const n3=v=>(v==null||isNaN(v))?'n/a':(v<0?MINUS:'')+Math.abs(v).toFixed(3);
+const s3=v=>(v<0?MINUS:'+')+Math.abs(v).toFixed(3);
+const pc=v=>Math.round(v*100)+'%';
+const ci=(a,b,f)=>'['+(f||n3)(a)+', '+(f||n3)(b)+']';
+const fmtMd=t=>esc(t).replace(/\*\*(.+?)\*\*/g,'<strong>$1</strong>').replace(/`(.+?)`/g,'<code>$1</code>').replace(/(^|[\s\[(])-(?=\d)/g,'$1'+MINUS);
+
+/* ---------- state (restored after a republish) ---------- */
+const hot=window.claude&&window.claude.hot;
+const ST={sig:'SP',wh:'f1',exp:{mode:'pieces',model:'150M',piece:'N',models:{base:1,'8M':1,'35M':1,'150M':1},fi:2},kc:{model:'150M'},pc:{k:30,model:'150M'},hd:{edit:'del',model:'150M'},vc:{model:'150M',fi:1},un:{model:'150M',setup:'all',metric:'cov'},sc:'all'};
+function restore(d){try{for(const k in d){if(d[k]&&typeof d[k]==='object'&&ST[k]&&typeof ST[k]==='object')Object.assign(ST[k],d[k]);else if(k in ST)ST[k]=d[k];}}catch(e){}}
+if(hot&&hot.snapshot)hot.snapshot(()=>ST);
+
+/* ---------- definitions ---------- */
+const MODELS={base:{label:'Letter counting (best of three)',color:'var(--m-base)',marker:'tri',dash:'6 4'},'8M':{label:'ESM-2 8M',color:'var(--m-8)',marker:'circle'},'35M':{label:'ESM-2 35M',color:'var(--m-35)',marker:'square'},'150M':{label:'ESM-2 150M',color:'var(--m-150)',marker:'diamond'}};
+const MORDER=['base','8M','35M','150M'];
+const PIECES={N:{label:'First part',color:'var(--p-first)',marker:'circle',note:'The start of the chain'},C:{label:'Last part',color:'var(--p-last)',marker:'square',note:'The end of the chain'},M:{label:'Middle',color:'var(--p-mid)',marker:'tri',note:'A window centred on the chain'},S:{label:'Scattered residues',color:'var(--p-scat)',marker:'diamond',note:'Random positions, kept in order'}};
+const PORDER=['N','C','M','S'];
+const FR=[0.1,0.2,0.3,0.4,0.5,0.6,0.7,0.8,0.9];
+const BASES=['B1','B2','B3'];
+const GROUPS={SP:{label:'Signal peptide',tag:'pre-registered'},MT:{label:'Mitochondrial transit peptide',tag:'pre-registered'},PTS:{label:'Peroxisomal targeting signal',tag:'pre-registered'},NLS:{label:'Nuclear localization signal',tag:'secondary'},CHTH:{label:'Chloroplast and thylakoid signal',tag:'not pre-registered'}};
+const SIG={
+ SP:{name:'Signal peptide',where:'The start of the chain',pos:[0,0.07],goes:'The secretory pathway, which leads to the endoplasmic reticulum, the Golgi apparatus, the cell surface and the outside of the cell'},
+ MT:{name:'Mitochondrial transit peptide',where:'The start of the chain',pos:[0,0.11],goes:'The mitochondrion'},
+ NLS:{name:'Nuclear localization signal',where:'Inside the chain, at a position that differs from protein to protein',pos:[0.44,0.5],dashed:true,goes:'The nucleus'},
+ PTS:{name:'Peroxisomal targeting signal',where:'The very end of the chain, usually the last three residues',pos:[0.97,1],goes:'The peroxisome'}
+};
+const SIGORDER=['SP','MT','NLS','PTS'];
+
+/* ---------- data access ---------- */
+let D=null; const CIX={};
+function indexData(){
+  const cols=D.curve_cols;
+  for(const m in D.curves){CIX[m]={};for(const cut in D.curves[m]){CIX[m][cut]={};for(const r of D.curves[m][cut]){const o={};cols.forEach((c,i)=>o[c]=r[i]);CIX[m][cut][r[0]]=o;}}}
+}
+function pt(model,cut,p){
+  if(model==='base'){let best=null;for(const b of BASES){const r=CIX[b]&&CIX[b][cut]&&CIX[b][cut][p];if(r&&(!best||r.f1>best.f1))best=Object.assign({},r,{who:b});}return best;}
+  const r=CIX[model]&&CIX[model][cut]&&CIX[model][cut][p];return r?Object.assign({},r,{who:model}):null;
+}
+const rec=(arr,cols)=>arr.map(r=>{const o={};cols.forEach((c,i)=>o[c]=r[i]);return o;});
+
+/* ---------- drawing helpers ---------- */
+function shape(sh,cx,cy,r,color,hollow){
+  const st=hollow?`style="fill:var(--surface);stroke:${color};stroke-width:1.6"`:`style="fill:${color};stroke:var(--surface);stroke-width:1"`;
+  if(sh==='square')return `<rect x="${cx-r+.5}" y="${cy-r+.5}" width="${2*r-1}" height="${2*r-1}" ${st}/>`;
+  if(sh==='diamond')return `<polygon points="${cx},${cy-r-1} ${cx+r+1},${cy} ${cx},${cy+r+1} ${cx-r-1},${cy}" ${st}/>`;
+  if(sh==='tri')return `<polygon points="${cx},${cy-r-.5} ${cx+r+1},${cy+r} ${cx-r-1},${cy+r}" ${st}/>`;
+  return `<circle cx="${cx}" cy="${cy}" r="${r}" ${st}/>`;
+}
+function legMark(i){
+  const wrap=b=>`<svg width="26" height="12" viewBox="0 0 26 12" aria-hidden="true">${b}</svg>`;
+  if(i.kind==='ref')return wrap(`<line x1="1" x2="25" y1="6" y2="6" style="stroke:var(--ink2);stroke-dasharray:4 3;stroke-width:1.2"/>`);
+  if(i.kind==='tick')return wrap(`<line x1="13" x2="13" y1="1" y2="11" style="stroke:var(--ink);stroke-width:2"/>`);
+  if(i.kind==='bar')return wrap(`<rect x="3" y="2" width="20" height="8" style="${i.hollow?`fill:none;stroke:${i.color};stroke-width:1.6`:`fill:${i.color}`}"/>`);
+  if(i.kind==='dot')return wrap(shape(i.marker||'circle',13,6,4,i.color,false));
+  return wrap(`<line x1="1" x2="25" y1="6" y2="6" style="stroke:${i.color};stroke-width:2;${i.dash?`stroke-dasharray:${i.dash}`:''}"/>`+shape(i.marker||'circle',13,6,4,i.color,false));
+}
+const legend=items=>'<ul class="legend">'+items.map(i=>`<li>${legMark(i)}<span>${esc(i.label)}</span></li>`).join('')+'</ul>';
+function wrap(t,max){const w=String(t).split(' '),out=[];let cur='';for(const x of w){if(cur&&(cur+' '+x).length>max){out.push(cur);cur=x;}else cur=cur?cur+' '+x:x;}if(cur)out.push(cur);return out;}
+const RND=(()=>{let s=20261226,a=[];for(let i=0;i<160;i++){s=(Math.imul(s,1664525)+1013904223)>>>0;a.push(s/4294967296);}return a;})();
+function stripSVG(cut,f,color,cls){
+  const W=1000,H=14;let kept='';
+  if(cut==='N')kept=`<rect x="0" y="0" width="${f*W}" height="${H}"/>`;
+  else if(cut==='C')kept=`<rect x="${(1-f)*W}" y="0" width="${f*W}" height="${H}"/>`;
+  else if(cut==='M')kept=`<rect x="${(1-f)/2*W}" y="0" width="${f*W}" height="${H}"/>`;
+  else for(let i=0;i<RND.length;i++)if(RND[i]<f)kept+=`<rect x="${((i+0.15)/RND.length*W).toFixed(1)}" y="0" width="${(W/RND.length*0.7).toFixed(1)}" height="${H}"/>`;
+  return `<svg class="${cls||'strip'}" viewBox="0 0 ${W} ${H}" preserveAspectRatio="none" aria-hidden="true"><rect class="track" x="0" y="0" width="${W}" height="${H}"/><g style="fill:${color}">${kept}</g></svg>`;
+}
+
+/* ---------- tooltip ---------- */
+const tipEl=$('#tip');
+function showTip(t,x,y){if(!t){hideTip();return;}tipEl.textContent=t;tipEl.style.display='block';const w=tipEl.offsetWidth,h=tipEl.offsetHeight;let L=x+14,T=y+14;if(L+w>innerWidth-8)L=x-w-14;if(T+h>innerHeight-8)T=y-h-14;tipEl.style.left=Math.max(4,L)+'px';tipEl.style.top=Math.max(4,T)+'px';}
+function hideTip(){tipEl.style.display='none';}
+function tipMove(e){const t=e.target;if(!t||!t.closest)return;const g=t.closest('[data-tip]');if(g)showTip(g.getAttribute('data-tip'),e.clientX,e.clientY);else if(!t.closest('.hit'))hideTip();}
+document.addEventListener('pointermove',tipMove);document.addEventListener('pointerdown',tipMove);
+document.addEventListener('scroll',hideTip,{passive:true});
+
+/* ---------- line chart ---------- */
+function lineChart(o){
+  const W=o.w,H=o.h||330,m={l:50,r:18,t:30,b:o.xtitle?50:34},iw=W-m.l-m.r,ih=H-m.t-m.b;
+  const nx=o.cat?(v=>(v+0.5)/o.cat.length):(o.xlog?(v=>(Math.log(v)-Math.log(o.x0))/(Math.log(o.x1)-Math.log(o.x0))):(v=>(v-o.x0)/(o.x1-o.x0)));
+  const X=v=>m.l+nx(v)*iw,Y=v=>m.t+(1-(v-o.y0)/(o.y1-o.y0))*ih;
+  let s=`<svg class="chart" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" aria-hidden="true">`;
+  for(const t of o.yticks)s+=`<line class="grid" x1="${m.l}" x2="${W-m.r}" y1="${Y(t.v)}" y2="${Y(t.v)}"/><text x="${m.l-8}" y="${Y(t.v)+4}" text-anchor="end">${esc(t.l)}</text>`;
+  if(o.ytitle)s+=`<text x="${m.l}" y="14">${esc(o.ytitle)}</text>`;
+  for(const t of o.xticks)s+=`<text x="${X(t.v)}" y="${H-m.b+18}" text-anchor="middle">${esc(t.l)}</text><line class="grid" x1="${X(t.v)}" x2="${X(t.v)}" y1="${H-m.b}" y2="${H-m.b+4}"/>`;
+  if(o.xtitle)s+=`<text x="${m.l+iw/2}" y="${H-8}" text-anchor="middle">${esc(o.xtitle)}</text>`;
+  for(const r of o.refs||[])s+=`<line class="ref" x1="${m.l}" x2="${W-m.r}" y1="${Y(r.y)}" y2="${Y(r.y)}"/>`;
+  if(o.guide!=null)s+=`<line class="guide" x1="${X(o.guide.x)}" x2="${X(o.guide.x)}" y1="${m.t}" y2="${H-m.b}"/><text class="gl" x="${X(o.guide.x)}" y="${m.t-8}" text-anchor="middle">${esc(o.guide.label)}</text>`;
+  const n=o.series.length;
+  o.series.forEach((se,si)=>{
+    const dx=o.ci==='bars'?(si-(n-1)/2)*9:0,P=se.pts.filter(p=>p.y!=null);
+    if(o.ci==='band'&&P.length>1)s+=`<polygon points="${P.map(p=>X(p.x)+','+Y(p.hi)).concat(P.slice().reverse().map(p=>X(p.x)+','+Y(p.lo))).join(' ')}" style="fill:${se.color};opacity:.13"/>`;
+    if(o.ci==='bars')for(const p of P)s+=`<line class="wh" style="stroke:${se.color}" x1="${X(p.x)+dx}" x2="${X(p.x)+dx}" y1="${Y(p.lo)}" y2="${Y(p.hi)}"/><line class="wh" style="stroke:${se.color}" x1="${X(p.x)+dx-3}" x2="${X(p.x)+dx+3}" y1="${Y(p.lo)}" y2="${Y(p.lo)}"/><line class="wh" style="stroke:${se.color}" x1="${X(p.x)+dx-3}" x2="${X(p.x)+dx+3}" y1="${Y(p.hi)}" y2="${Y(p.hi)}"/>`;
+  });
+  o.series.forEach((se,si)=>{
+    const dx=o.ci==='bars'?(si-(n-1)/2)*9:0,P=se.pts.filter(p=>p.y!=null);
+    if(P.length>1)s+=`<polyline points="${P.map(p=>(X(p.x)+dx)+','+Y(p.y)).join(' ')}" style="fill:none;stroke:${se.color};stroke-width:2;${se.dash?`stroke-dasharray:${se.dash};`:''}stroke-linejoin:round"/>`;
+  });
+  o.series.forEach((se,si)=>{
+    const dx=o.ci==='bars'?(si-(n-1)/2)*9:0;
+    for(const p of se.pts.filter(p=>p.y!=null))s+=shape(se.marker,X(p.x)+dx,Y(p.y),(o.guide&&p.x===o.guide.x)?6:4,se.color,false);
+  });
+  s+=`<line class="hv" x1="0" x2="0" y1="${m.t}" y2="${H-m.b}"/><rect class="hit" x="${m.l}" y="${m.t}" width="${iw}" height="${ih}" style="fill:transparent"/></svg>`;
+  return {svg:s,xp:o.hoverXs.map(X)};
+}
+function bindHover(el,res,tipFn){
+  const svg=$('svg.chart',el);if(!svg)return;const hit=$('.hit',svg),hv=$('.hv',svg);
+  const mv=e=>{const r=svg.getBoundingClientRect(),px=e.clientX-r.left;let bi=0,bd=1e9;res.xp.forEach((x,i)=>{const d=Math.abs(x-px);if(d<bd){bd=d;bi=i;}});hv.setAttribute('x1',res.xp[bi]);hv.setAttribute('x2',res.xp[bi]);hv.style.display='block';showTip(tipFn(bi),e.clientX,e.clientY);};
+  hit.addEventListener('pointermove',mv);hit.addEventListener('pointerdown',mv);hit.addEventListener('pointerleave',()=>{hv.style.display='none';hideTip();});
+}
+
+/* ---------- rows chart (bars or dots with intervals) ---------- */
+function rowsChart(o){
+  const W=o.w,lw=Math.round(Math.min(o.labelW||210,Math.max(104,W*0.3))),m={l:lw+10,r:o.valueLabels?74:16,t:4,b:o.xtitle?46:30},iw=W-m.l-m.r;
+  const X=v=>m.l+(v-o.x0)/(o.x1-o.x0)*iw;let y=m.t;const geo=[];
+  for(const r of o.rows){const lines=wrap(r.label,Math.floor(lw/6.4));const nb=r.items.filter(i=>i.kind!=='tick').length,h=Math.max(nb*16+18,lines.length*16+(r.sub?16:0)+12);geo.push({y,h,lines,nb});y+=h;}
+  const H=y+m.b;let s=`<svg class="chart" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" aria-hidden="true">`;
+  for(const t of o.xticks)s+=`<line class="grid" x1="${X(t.v)}" x2="${X(t.v)}" y1="${m.t}" y2="${y}"/><text x="${X(t.v)}" y="${y+16}" text-anchor="middle">${esc(t.l)}</text>`;
+  if(o.x0<0)s+=`<line class="zero" x1="${X(0)}" x2="${X(0)}" y1="${m.t}" y2="${y}"/>`;
+  if(o.xtitle)s+=`<text x="${m.l+iw/2}" y="${H-8}" text-anchor="middle">${esc(o.xtitle)}</text>`;
+  for(const r of o.refs||[])s+=`<line class="ref" x1="${X(r.x)}" x2="${X(r.x)}" y1="${m.t}" y2="${y}"/>`;
+  o.rows.forEach((r,ri)=>{
+    const g=geo[ri];if(ri>0)s+=`<line class="sep" x1="0" x2="${W}" y1="${g.y}" y2="${g.y}"/>`;
+    const tot=g.lines.length+(r.sub?1:0),ly=g.y+g.h/2-(tot-1)*8+4;
+    g.lines.forEach((ln,i)=>s+=`<text class="rl" x="0" y="${ly+i*16}">${esc(ln)}</text>`);
+    if(r.sub)s+=`<text class="rs" x="0" y="${ly+g.lines.length*16}">${esc(r.sub)}</text>`;
+    let bi=0;
+    r.items.forEach(it=>{
+      const isT=it.kind==='tick',top=g.y+g.h/2-(g.nb-1)*8,cy=isT?top+(g.nb-1)*8/2:top+bi*16;
+      if(!isT)bi++;
+      s+=`<g data-tip="${esc(it.tip||'')}"><rect x="${m.l}" y="${isT?cy-(g.nb*16)/2:cy-8}" width="${iw}" height="${isT?g.nb*16:16}" style="fill:transparent"/>`;
+      if(isT)s+=`<line class="tick" x1="${X(it.v)}" x2="${X(it.v)}" y1="${cy-g.nb*8-1}" y2="${cy+g.nb*8+1}"/>`;
+      else{
+        if(o.mark==='dot'||it.kind==='dot')s+=shape(it.marker||'circle',X(it.v),cy,4.5,it.color,it.hollow);
+        else{const x0=Math.min(X(0),X(it.v)),w=Math.abs(X(it.v)-X(0));s+=`<rect x="${x0}" y="${cy-4.5}" width="${Math.max(w,1)}" height="9" style="${it.hollow?`fill:none;stroke:${it.color};stroke-width:1.6`:`fill:${it.color}`}"/>`;}
+        if(it.lo!=null)s+=`<line class="wh" x1="${X(it.lo)}" x2="${X(it.hi)}" y1="${cy}" y2="${cy}"/><line class="wh" x1="${X(it.lo)}" x2="${X(it.lo)}" y1="${cy-3}" y2="${cy+3}"/><line class="wh" x1="${X(it.hi)}" x2="${X(it.hi)}" y1="${cy-3}" y2="${cy+3}"/>`;
+        if(o.valueLabels&&it.vl!=null)s+=`<text class="vl" x="${X(Math.max(it.hi!=null?it.hi:it.v,it.v,0))+7}" y="${cy+4}">${esc(it.vl)}</text>`;
+      }
+      s+='</g>';
+    });
+  });
+  return s+'</svg>';
+}
+const ticks=(a,b,st,f)=>{const r=[];for(let v=a;v<=b+1e-9;v+=st)r.push({v:+v.toFixed(6),l:f?f(v):String(+v.toFixed(6))});return r;};
+const width=el=>Math.max(280,Math.floor(el.clientWidth||el.parentElement.clientWidth||640));
+function mount(el,html){el.innerHTML=html;}
+
+/* ---------- control builders ---------- */
+function seg(label,id,opts,cur,grp){return `<div class="ctl"${grp?` data-grp="${grp}"`:''}><span class="ctl-l" id="${id}-l">${esc(label)}</span><div class="seg" id="${id}" role="group" aria-labelledby="${id}-l">${opts.map(o=>`<button type="button" data-v="${esc(o[0])}" aria-pressed="${String(o[0])===String(cur)}">${esc(o[1])}</button>`).join('')}</div></div>`;}
+function bindSeg(id,fn){const g=document.getElementById(id);g.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;$$('button',g).forEach(x=>x.setAttribute('aria-pressed',String(x===b)));fn(b.dataset.v);});}
+const modelOpts=(withBase)=>(withBase?['base']:[]).concat(['8M','35M','150M']).map(k=>[k,k==='base'?'Letter counting':MODELS[k].label]);
+
+/* ---------- problem: sorting signals ---------- */
+function initSig(){
+  $('#sig-ctl').innerHTML=seg('Sorting signal','sig-seg',SIGORDER.map(k=>[k,SIG[k].name]),ST.sig);
+  bindSeg('sig-seg',v=>{ST.sig=v;renderSig();});renderSig();
+}
+function renderSig(){
+  const k=ST.sig,s=SIG[k],W=1000,H=26,a=s.pos[0],b=s.pos[1];
+  const n=rec(D.hide,D.hide_cols).find(r=>r.model==='150M'&&r.group===k&&r.edit==='del').n;
+  const hl=`<rect x="${a*W}" y="0" width="${(b-a)*W}" height="${H}" rx="2" style="fill:var(--accent);${s.dashed?'opacity:.22':''}"/>`+(s.dashed?`<rect x="${a*W+1}" y="1" width="${(b-a)*W-2}" height="${H-2}" rx="2" style="fill:none;stroke:var(--accent);stroke-width:2;stroke-dasharray:6 4"/>`:'');
+  $('#sig-out').innerHTML=`<svg class="bigstrip" viewBox="0 0 ${W} ${H}" preserveAspectRatio="none" role="img" aria-label="${esc(s.name)}: ${esc(s.where)}"><rect class="track" x="0" y="0" width="${W}" height="${H}"/>${hl}</svg>
+  <div class="ends"><span>Start of the chain (N-terminal end)</span><span>End of the chain (C-terminal end)</span></div>
+  <dl class="facts"><div><dt>Where it sits</dt><dd>${esc(s.where)}</dd></div><div><dt>Where it sends the protein</dt><dd>${esc(s.goes)}</dd></div><div><dt>In this study</dt><dd>${n} proteins in the data have a known ${esc(s.name.toLowerCase())} with its exact position recorded. Later on, this stretch is removed, shuffled or replaced with neutral filler letters in these proteins, and the models are checked to see whether their predictions get worse. This is in the section on hiding the signal.</dd></div></dl>
+  <p class="sub">Schematic, not to scale.</p>`;
+}
+
+/* ---------- data section ---------- */
+function initData(){
+  const pcr=rec(D.perclass,D.perclass_cols).filter(r=>r.model==='150M'&&r.pieces==='whole protein');
+  const draw=()=>{
+    const el=$('#cls-fig'),w=width(el);
+    const rows=pcr.map(r=>({label:r['class'],items:[{v:r.n_true,color:'var(--m-base)',vl:r.n_true.toLocaleString('en-US'),tip:r['class']+': '+r.n_true.toLocaleString('en-US')+' proteins'}]}));
+    mount(el,rowsChart({w,rows,x0:0,x1:5000,xticks:ticks(0,5000,1000,v=>v.toLocaleString('en-US')),valueLabels:true,labelW:170}));
+  };
+  const demo=()=>{
+    $('#piece-demo').innerHTML='<div class="srows">'+PORDER.map(c=>`<div class="srow"><div class="slab">${legMark({kind:'dot',color:PIECES[c].color,marker:PIECES[c].marker})}<span>${PIECES[c].label}</span></div><div class="sstrip">${stripSVG(c,0.3,PIECES[c].color)}</div><div class="sval">${PIECES[c].note}</div></div>`).join('')+'</div>';
+  };
+  DRAW.push(draw);draw();demo();
+}
+
+/* ---------- whole proteins ---------- */
+const WHOLE=[['majority','Always the commonest compartment','var(--m-maj)'],['B1','Letter counts (B1)','var(--m-base)'],['B2','Plus letter pairs (B2)','var(--m-base)'],['B3','Plus first and last 30 residues (B3)','var(--m-base)'],['8M','ESM-2 8M','var(--m-8)'],['35M','ESM-2 35M','var(--m-35)'],['150M','ESM-2 150M','var(--m-150)']];
+function initWhole(){
+  $('#wh-ctl').innerHTML=seg('Score','wh-seg',[['f1','Macro-F1'],['acc','Accuracy']],ST.wh);
+  bindSeg('wh-seg',v=>{ST.wh=v;drawWhole();});DRAW.push(drawWhole);drawWhole();
+}
+function drawWhole(){
+  const el=$('#wh-fig'),w=width(el),f=ST.wh==='f1'?['f1','f1_lo','f1_hi']:['acc','acc_lo','acc_hi'],lab=ST.wh==='f1'?'Macro-F1':'Accuracy';
+  const rows=WHOLE.map(([k,l,c])=>{const r=CIX[k].full[1];return {label:l,items:[{v:r[f[0]],lo:r[f[1]],hi:r[f[2]],color:c,vl:n3(r[f[0]]),tip:l+'\n'+lab+' '+n3(r[f[0]])+' '+ci(r[f[1]],r[f[2]])}]};});
+  const x1=ST.wh==='f1'?0.7:0.8;
+  mount(el,rowsChart({w,rows,x0:0,x1,xticks:ticks(0,x1,0.1,v=>v.toFixed(1)),valueLabels:true,xtitle:lab,labelW:230}));
+}
+
+/* ---------- explorer ---------- */
+function expSeries(){
+  const E=ST.exp;
+  if(E.mode==='pieces')return PORDER.map(c=>({id:c,label:PIECES[c].label,color:PIECES[c].color,marker:PIECES[c].marker,cut:c,model:E.model}));
+  return MORDER.filter(m=>E.models[m]).map(m=>({id:m,label:MODELS[m].label,color:MODELS[m].color,marker:MODELS[m].marker,dash:MODELS[m].dash,cut:E.piece,model:m}));
+}
+function seriesPts(se){
+  const P=FR.map(p=>{const r=pt(se.model,se.cut,p);return r?{x:p,y:r.f1,lo:r.f1_lo,hi:r.f1_hi,r}:null;}).filter(Boolean);
+  const fu=pt(se.model,'full',1);if(fu)P.push({x:1,y:fu.f1,lo:fu.f1_lo,hi:fu.f1_hi,r:fu});return P;
+}
+function initExplorer(){
+  const E=ST.exp;
+  $('#exp-ctl').innerHTML=seg('Compare','exp-mode',[['pieces','Kinds of piece'],['models','Models']],E.mode)
+   +seg('Model','exp-model',modelOpts(true),E.model,'model')
+   +seg('Kind of piece','exp-piece',PORDER.map(c=>[c,PIECES[c].label]),E.piece,'piece')
+   +`<div class="ctl" data-grp="chips"><span class="ctl-l" id="exp-chips-l">Models shown</span><div class="seg chips" id="exp-chips" role="group" aria-labelledby="exp-chips-l">${MORDER.map(m=>`<button type="button" data-v="${m}" aria-pressed="${!!E.models[m]}">${legMark({kind:'dot',color:MODELS[m].color,marker:MODELS[m].marker}).replace('width="26"','width="16"').replace('viewBox="0 0 26 12"','viewBox="7 0 12 12"')}${esc(MODELS[m].label)}</button>`).join('')}</div></div>`
+   +`<div class="ctl slider"><label class="ctl-l" for="exp-frac">Share of the protein kept</label><div class="row"><input type="range" id="exp-frac" min="0" max="8" step="1" value="${E.fi}"><output for="exp-frac" id="exp-frac-o"></output></div></div>`;
+  bindSeg('exp-mode',v=>{E.mode=v;drawExplorer();});bindSeg('exp-model',v=>{E.model=v;drawExplorer();});bindSeg('exp-piece',v=>{E.piece=v;drawExplorer();});
+  $('#exp-chips').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const m=b.dataset.v,on=Object.keys(E.models).filter(k=>E.models[k]);if(E.models[m]&&on.length<=1)return;E.models[m]=E.models[m]?0:1;b.setAttribute('aria-pressed',String(!!E.models[m]));drawExplorer();});
+  $('#exp-frac').addEventListener('input',e=>{E.fi=+e.target.value;drawExplorer();});
+  DRAW.push(drawExplorer);drawExplorer();
+}
+function drawExplorer(){
+  const E=ST.exp,f=FR[E.fi];
+  $('#exp-ctl [data-grp=model]').hidden=E.mode!=='pieces';$('#exp-ctl [data-grp=piece]').hidden=E.mode!=='models';$('#exp-ctl [data-grp=chips]').hidden=E.mode!=='models';
+  $('#exp-frac-o').textContent=pc(f);
+  const ser=expSeries();
+  $('#exp-rows').innerHTML=`<div class="shead"><span></span><span class="mid"><span>Start of the chain</span><span>End of the chain</span></span><span></span></div>`+ser.map(se=>{const r=pt(se.model,se.cut,f);return `<div class="srow"><div class="slab">${legMark({kind:'dot',color:se.color,marker:se.marker})}<span>${esc(se.label)}</span></div><div class="sstrip">${stripSVG(se.cut,f,se.color)}</div><div class="sval"><b>${n3(r.f1)}</b>${ci(r.f1_lo,r.f1_hi)}</div></div>`;}).join('');
+  const r0=pt('150M',ser[0].cut,f),rf=pt('150M','full',1);
+  $('#exp-len').textContent=`Macro-F1 for each piece, with the 95% interval. At ${pc(f)} kept, a piece holds about ${Math.round(r0.len)} of the ${Math.round(rf.len)} residues in an average protein.`;
+  const el=$('#exp-fig'),w=width(el);
+  const S=ser.map(se=>Object.assign({},se,{pts:seriesPts(se)}));
+  const hi=Math.max.apply(null,S.flatMap(se=>se.pts.map(p=>p.hi))),y1=Math.min(1,Math.ceil(hi*10)/10);
+  const res=lineChart({w,h:Math.min(380,Math.max(290,w*0.5)),x0:0.05,x1:1.03,y0:0,y1,yticks:ticks(0,y1,0.1,v=>v.toFixed(1)),ytitle:'Macro-F1',xticks:ticks(0.2,1,0.2,pc),xtitle:'Share of the protein kept',series:S,ci:'band',guide:{x:f,label:pc(f)},refs:[{y:CIX.majority.full[1].f1}],hoverXs:FR.concat([1])});
+  mount(el,legend(S.map(se=>({label:se.label,color:se.color,marker:se.marker,dash:se.dash})).concat([{kind:'ref',label:'Always guessing the commonest compartment'}]))+res.svg);
+  bindHover(el,res,bi=>{const x=FR.concat([1])[bi];return (x===1?'Whole protein':pc(x)+' kept')+'\n'+S.map(se=>{const p=se.pts.find(q=>q.x===x);return p?se.label+(se.model==='base'?' ('+p.r.who+')':'')+': '+n3(p.y)+' '+ci(p.lo,p.hi):'';}).filter(Boolean).join('\n');});
+}
+
+/* ---------- how much is enough ---------- */
+function initL90(){
+  const L=rec(D.l90,D.l90_cols),ord=['B3','8M','35M','150M'],lab={B3:'Letter counting (B3)','8M':'ESM-2 8M','35M':'ESM-2 35M','150M':'ESM-2 150M'},col={B3:'var(--m-base)','8M':'var(--m-8)','35M':'var(--m-35)','150M':'var(--m-150)'},mk={B3:'tri','8M':'circle','35M':'square','150M':'diamond'};
+  const draw=()=>{
+    const el=$('#l90-fig'),w=width(el);
+    const rows=PORDER.map(c=>({label:PIECES[c].label,items:ord.map(m=>{const r=L.find(q=>q.model===m&&q.cut===c);return {v:r.l90,lo:r.lo,hi:r.hi,color:col[m],marker:mk[m],tip:PIECES[c].label+', '+lab[m]+'\nL90 '+n3(r.l90)+' '+ci(r.lo,r.hi)};})}));
+    mount(el,legend(ord.map(m=>({kind:'dot',label:lab[m],color:col[m],marker:mk[m]})))+rowsChart({w,rows,mark:'dot',x0:0.4,x1:1,xticks:ticks(0.4,1,0.1,pc),xtitle:'Share of the protein needed to reach 90% of the whole-protein score',labelW:150}));
+  };
+  DRAW.push(draw);draw();
+  const se=D.size_effects,ix=n=>se.columns.indexOf(n),pieces=[...new Set(se.rows.map(r=>r[ix('pieces')]))],cmp=[['35M','8M'],['150M','35M'],['150M','8M']];
+  const cell=(p,c)=>{const r=se.rows.find(q=>q[ix('pieces')]===p&&q[ix('bigger')]===c[0]&&q[ix('smaller')]===c[1]);return r?s3(r[ix('difference')])+' '+ci(r[ix('lo')],r[ix('hi')],s3):'';};
+  $('#size-body').innerHTML=D.size_note.map(t=>`<p style="margin-top:.9rem;max-width:46rem">${fmtMd(t)}</p>`).join('').replace('</p>','</p>')+`<div class="tbl-wrap"><table class="tbl"><thead><tr><th>Pieces shown</th>${cmp.map(c=>`<th class="num">${c[0]} minus ${c[1]}</th>`).join('')}</tr></thead><tbody>${pieces.map(p=>`<tr><td>${esc(p)}</td>${cmp.map(c=>`<td class="num">${esc(cell(p,c))}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`;
+}
+
+/* ---------- ends ---------- */
+const KS=[10,20,30,50,75,100,150,200,300];
+function initEnds(){
+  $('#kc-ctl').innerHTML=seg('Model','kc-model',modelOpts(true),ST.kc.model);
+  bindSeg('kc-model',v=>{ST.kc.model=v;drawK();});DRAW.push(drawK);drawK();
+  $('#pc-ctl').innerHTML=seg('Residues kept from each end','pc-k',[[10,'10'],[30,'30']],ST.pc.k)+seg('Model','pc-model',modelOpts(false),ST.pc.model);
+  bindSeg('pc-k',v=>{ST.pc.k=+v;drawPC();});bindSeg('pc-model',v=>{ST.pc.model=v;drawPC();});DRAW.push(drawPC);drawPC();
+}
+function drawK(){
+  const el=$('#kc-fig'),w=width(el),m=ST.kc.model;
+  const mk=cut=>KS.map(k=>{const r=pt(m,cut,k);return r?{x:k,y:r.f1,lo:r.f1_lo,hi:r.f1_hi,r}:null;}).filter(Boolean);
+  const S=[{label:'First k residues',color:'var(--p-first)',marker:'circle',pts:mk('Nk')},{label:'Last k residues',color:'var(--p-last)',marker:'square',pts:mk('Ck')}];
+  const hi=Math.max.apply(null,S.flatMap(s=>s.pts.map(p=>p.hi))),y1=Math.min(1,Math.ceil(hi*10)/10);
+  const res=lineChart({w,h:Math.min(360,Math.max(280,w*0.48)),x0:8,x1:340,xlog:true,y0:0,y1,yticks:ticks(0,y1,0.1,v=>v.toFixed(1)),ytitle:'Macro-F1',xticks:[10,20,30,50,100,200,300].map(v=>({v,l:String(v)})),xtitle:'Residues kept from one end (k)',series:S,ci:'band',refs:[{y:CIX.majority.full[1].f1}],hoverXs:KS});
+  mount(el,legend(S.map(s=>({label:s.label,color:s.color,marker:s.marker})).concat([{kind:'ref',label:'Always guessing the commonest compartment'}]))+res.svg);
+  bindHover(el,res,bi=>{const k=KS[bi];return 'k = '+k+' residues\n'+S.map(s=>{const p=s.pts.find(q=>q.x===k);return p?s.label+': '+n3(p.y)+' '+ci(p.lo,p.hi)+'\n  '+p.r.n.toLocaleString('en-US')+' proteins':'';}).filter(Boolean).join('\n');});
+}
+function drawPC(){
+  const el=$('#pc-fig'),w=width(el),k=ST.pc.k,m=ST.pc.model,R=rec(D.perclass,D.perclass_cols).filter(r=>r.model===m);
+  const g=p=>c=>R.find(r=>r.pieces===p&&r['class']===c);
+  const classes=R.filter(r=>r.pieces==='whole protein').map(r=>r['class']);
+  const rows=classes.map(c=>{const a=g('first '+k+' residues')(c),b=g('last '+k+' residues')(c),wp=g('whole protein')(c);
+    return {label:c,sub:'n = '+wp.n_true.toLocaleString('en-US'),items:[
+      {v:a.recall,lo:a.lo,hi:a.hi,color:'var(--p-first)',vl:n3(a.recall),tip:c+', first '+k+' residues\nRecall '+n3(a.recall)+' '+ci(a.lo,a.hi)},
+      {v:b.recall,lo:b.lo,hi:b.hi,color:'var(--p-last)',vl:n3(b.recall),tip:c+', last '+k+' residues\nRecall '+n3(b.recall)+' '+ci(b.lo,b.hi)},
+      {kind:'tick',v:wp.recall,tip:c+', whole protein\nRecall '+n3(wp.recall)+' '+ci(wp.lo,wp.hi)}]};});
+  mount(el,legend([{kind:'bar',color:'var(--p-first)',label:'First '+k+' residues'},{kind:'bar',color:'var(--p-last)',label:'Last '+k+' residues'},{kind:'tick',label:'Whole protein'}])+rowsChart({w,rows,x0:0,x1:1,xticks:ticks(0,1,0.2,v=>v.toFixed(1)),valueLabels:true,xtitle:'Recall',labelW:170}));
+}
+
+/* ---------- hiding the signal ---------- */
+const EDITS=[['del','Delete it'],['shuf','Shuffle it in place'],['gs','Replace with a Gly-Ser linker']];
+function initHide(){
+  $('#hd-ctl').innerHTML=seg('Edit','hd-edit',EDITS,ST.hd.edit)+seg('Model','hd-model',modelOpts(false).concat([['B3','Letter counting (B3)']]),ST.hd.model);
+  bindSeg('hd-edit',v=>{ST.hd.edit=v;drawHide();});bindSeg('hd-model',v=>{ST.hd.model=v;drawHide();});DRAW.push(drawHide);drawHide();
+}
+function hdTicks(a,b){const st=b>0.5?0.1:0.05,d=st<0.1?2:1;return ticks(Math.ceil(a/st-1e-9)*st,b,st,v=>(v<-1e-9?MINUS:'')+Math.abs(v).toFixed(d));}
+function drawHide(){
+  const el=$('#hd-fig'),w=width(el),H=rec(D.hide,D.hide_cols).filter(r=>r.model===ST.hd.model&&r.edit===ST.hd.edit);
+  const order=['SP','MT','PTS','NLS','CHTH'].filter(k=>H.find(r=>r.group===k));
+  const lo=Math.min(0,Math.min.apply(null,H.flatMap(r=>[r.d_sig_lo,r.d_rnd_lo]))),hi=Math.max.apply(null,H.flatMap(r=>[r.d_sig_hi,r.d_rnd_hi]));
+  const x0=lo<0?Math.floor(lo*20)/20:0,x1=Math.ceil(hi*10)/10;
+  const rows=order.map(k=>{const r=H.find(q=>q.group===k);return {label:GROUPS[k].label,sub:'n = '+r.n+', '+GROUPS[k].tag,items:[
+    {v:r.d_sig,lo:r.d_sig_lo,hi:r.d_sig_hi,color:'var(--accent)',vl:n3(r.d_sig),tip:GROUPS[k].label+', signal edited\nProbability falls by '+n3(r.d_sig)+' '+ci(r.d_sig_lo,r.d_sig_hi)},
+    {v:r.d_rnd,lo:r.d_rnd_lo,hi:r.d_rnd_hi,color:'var(--m-base)',vl:n3(r.d_rnd),tip:GROUPS[k].label+', random block edited\nProbability falls by '+n3(r.d_rnd)+' '+ci(r.d_rnd_lo,r.d_rnd_hi)}]};});
+  mount(el,legend([{kind:'bar',color:'var(--accent)',label:'Annotated signal edited'},{kind:'bar',color:'var(--m-base)',label:'Random block of the same length edited'}])+rowsChart({w,rows,x0,x1,xticks:hdTicks(x0,x1),valueLabels:true,xtitle:'Fall in the probability given to the correct compartment',labelW:200}));
+  $('#hd-tbl').innerHTML=`<table class="tbl"><thead><tr><th>Signal</th><th class="num">Proteins</th><th class="num">Probability before the edit</th><th class="num">Signal minus random block</th></tr></thead><tbody>${order.map(k=>{const r=H.find(q=>q.group===k),inc=r.diff_lo<=0&&r.diff_hi>=0;return `<tr><td>${esc(GROUPS[k].label)}</td><td class="num">${r.n}</td><td class="num">${n3(r.p_orig)}</td><td class="num${inc?' flag':''}">${s3(r.diff)} ${ci(r.diff_lo,r.diff_hi,s3)}${inc?' includes 0':''}</td></tr>`;}).join('')}</tbody></table>`;
+}
+
+/* ---------- checks ---------- */
+const VFR=[0.1,0.2,0.3,0.5];
+const VAR=[['N','First part','var(--p-first)'],['N0','First part without its first residue','var(--p-first)'],['ctxN','First part, read inside the whole protein','var(--p-first)'],['C','Last part','var(--p-last)'],['Cm','Last part with M added','var(--p-last)'],['ctxC','Last part, read inside the whole protein','var(--p-last)']];
+function initChecks(){
+  $('#vc-ctl').innerHTML=seg('Model','vc-model',modelOpts(false),ST.vc.model)+seg('Share kept','vc-f',VFR.map((f,i)=>[i,pc(f)]),ST.vc.fi);
+  bindSeg('vc-model',v=>{ST.vc.model=v;drawVC();});bindSeg('vc-f',v=>{ST.vc.fi=+v;drawVC();});DRAW.push(drawVC);drawVC();
+  const draw=()=>{
+    const el=$('#ord-fig'),w=width(el),ms=['8M','35M','150M'];
+    const rows=ms.map(m=>{const a=CIX[m].full[1],b=CIX[m].shuf[1];return {label:MODELS[m].label,items:[
+      {v:a.f1,lo:a.f1_lo,hi:a.f1_hi,color:MODELS[m].color,vl:n3(a.f1),tip:MODELS[m].label+', real proteins\nMacro-F1 '+n3(a.f1)+' '+ci(a.f1_lo,a.f1_hi)},
+      {v:b.f1,lo:b.f1_lo,hi:b.f1_hi,color:MODELS[m].color,hollow:true,vl:n3(b.f1),tip:MODELS[m].label+', letters shuffled\nMacro-F1 '+n3(b.f1)+' '+ci(b.f1_lo,b.f1_hi)}]};});
+    mount(el,legend([{kind:'bar',color:'var(--ink2)',label:'Real whole proteins'},{kind:'bar',color:'var(--ink2)',hollow:true,label:'Letters shuffled'},{kind:'ref',label:'Always guessing the commonest compartment'}])+rowsChart({w,rows,x0:0,x1:0.7,xticks:ticks(0,0.7,0.1,v=>v.toFixed(1)),valueLabels:true,xtitle:'Macro-F1 on whole proteins',labelW:130,refs:[{x:CIX.majority.full[1].f1}]}));
+  };
+  DRAW.push(draw);draw();
+}
+function drawVC(){
+  const el=$('#vc-fig'),w=width(el),m=ST.vc.model,f=VFR[ST.vc.fi],wp=CIX[m].full[1];
+  const rows=VAR.map(([c,l,col])=>{const r=CIX[m][c][f];return {label:l,items:[{v:r.f1,lo:r.f1_lo,hi:r.f1_hi,color:col,vl:n3(r.f1),tip:l+'\n'+MODELS[m].label+', '+pc(f)+' kept\nMacro-F1 '+n3(r.f1)+' '+ci(r.f1_lo,r.f1_hi)}]};});
+  mount(el,legend([{kind:'bar',color:'var(--p-first)',label:'Start of the chain'},{kind:'bar',color:'var(--p-last)',label:'End of the chain'},{kind:'ref',label:'Whole-protein score of this model'}])+rowsChart({w,rows,x0:0,x1:0.7,xticks:ticks(0,0.7,0.1,v=>v.toFixed(1)),valueLabels:true,xtitle:'Macro-F1',labelW:240,refs:[{x:wp.f1}]}));
+}
+
+/* ---------- uncertainty ---------- */
+const BINS=['<20','20-39','40-79','80-149','150-299','>=300'],binL=b=>b.replace('>=','\u2265').replace('-','\u2013');
+const SETUPS={all:{label:'All kinds of pieces',reg:['mondrian_cal_all_test_all','global_cal_all_test_all'],desc:'Cutoffs are set on all kinds of pieces and tested on all kinds of pieces.'},nc:{label:'Ends only',reg:['mondrian_cal_NC_test_MS','global_cal_NC_test_MS'],desc:'Cutoffs are set on first and last pieces and tested on middle and scattered pieces.'},full:{label:'Whole proteins only',reg:['mondrian_cal_full_test_fragments','global_cal_full_test_fragments'],desc:'Cutoffs are set on whole proteins and tested on pieces.'}};
+function initUn(){
+  $('#un-ctl').innerHTML=seg('Model','un-model',modelOpts(false),ST.un.model)+seg('Cutoffs are set on','un-setup',Object.keys(SETUPS).map(k=>[k,SETUPS[k].label]),ST.un.setup)+seg('Show','un-metric',[['cov','Coverage'],['set','List length']],ST.un.metric);
+  bindSeg('un-model',v=>{ST.un.model=v;drawUn();});bindSeg('un-setup',v=>{ST.un.setup=v;drawUn();});bindSeg('un-metric',v=>{ST.un.metric=v;drawUn();});DRAW.push(drawUn);drawUn();
+}
+function drawUn(){
+  const U=ST.un,el=$('#un-fig'),w=width(el),C=rec(D.conf,D.conf_cols).filter(r=>r.model===U.model),S=SETUPS[U.setup],cov=U.metric==='cov';
+  const mk=(reg,label,color,marker,dash)=>({label,color,marker,dash,pts:BINS.map((b,i)=>{const r=C.find(q=>q.regime===reg&&q.bin===b);return r?{x:i,y:cov?r.cov:r.set,lo:cov?r.cov_lo:r.set_lo,hi:cov?r.cov_hi:r.set_hi,n:r.n}:{x:i,y:null};})});
+  const SER=[mk(S.reg[0],'A cutoff for each piece length','var(--accent)','circle'),mk(S.reg[1],'One cutoff for all lengths','var(--failed)','square','6 4')];
+  const all=SER.flatMap(s=>s.pts.filter(p=>p.y!=null));
+  const y0=cov?Math.max(0,Math.floor((Math.min.apply(null,all.map(p=>p.lo))-0.02)*10)/10):0,y1=cov?1:Math.ceil(Math.max.apply(null,all.map(p=>p.hi)));
+  const res=lineChart({w,h:Math.min(380,Math.max(290,w*0.5)),cat:BINS.map(binL),y0,y1,yticks:ticks(y0,y1,cov?0.1:1,v=>cov?v.toFixed(1):String(v)),ytitle:cov?'Coverage':'Average number of compartments in the list',xticks:BINS.map((b,i)=>({v:i,l:binL(b)})),xtitle:'Length of the piece in residues',series:SER,ci:'bars',refs:cov?[{y:0.9}]:[],hoverXs:BINS.map((b,i)=>i)});
+  mount(el,legend(SER.map(s=>({label:s.label,color:s.color,marker:s.marker,dash:s.dash})).concat(cov?[{kind:'ref',label:'Target coverage 0.90'}]:[]))+res.svg);
+  bindHover(el,res,bi=>{const b=BINS[bi];return 'Pieces of '+binL(b)+' residues\n'+SER.map(s=>{const p=s.pts[bi];return p&&p.y!=null?s.label+': '+(cov?n3(p.y):p.y.toFixed(2))+' '+ci(p.lo,p.hi,cov?n3:(v=>v.toFixed(2)))+'\n  '+p.n.toLocaleString('en-US')+' pieces':'';}).filter(Boolean).join('\n');});
+  let note=S.desc;
+  if(cov){let low=null;SER.forEach(s=>s.pts.forEach((p,i)=>{if(p.y!=null&&(!low||p.y<low.y))low={y:p.y,s:s.label,b:BINS[i]};}));if(low)note+=' Lowest coverage here: '+n3(low.y)+' ('+low.s.toLowerCase()+', '+binL(low.b)+' residues).';}
+  $('#un-note').textContent=note;
+}
+
+/* ---------- scorecard, limits ---------- */
+const ICON={held:'<svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="M2 6.5l2.6 2.6L10 3.4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>',failed:'<svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 3l6 6M9 3l-6 6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>',open:'<svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 6h7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>'};
+const vkey=v=>v==='Held'?'held':(v==='Failed'?'failed':'open');
+function initScore(){
+  const cnt=k=>D.scorecard.filter(s=>k==='all'||vkey(s.verdict)===k).length;
+  $('#sc-ctl').innerHTML=seg('Show','sc-f',[['all','All ('+cnt('all')+')'],['held','Held ('+cnt('held')+')'],['failed','Failed ('+cnt('failed')+')'],['open','Not decided ('+cnt('open')+')']],ST.sc);
+  bindSeg('sc-f',v=>{ST.sc=v;filterScore();});
+  $('#sc-list').innerHTML=D.scorecard.map(s=>{const k=vkey(s.verdict),p=D.plain[s.id];return `<details class="sc-row" data-k="${k}"><summary><span class="sc-id">${esc(s.id)}</span><span class="sc-pred">${esc(s.predicted)}</span><span class="pill ${k}">${ICON[k]}${esc(s.verdict)}</span></summary><div class="sc-body"><p class="nums">${fmtMd(s.numbers)}</p>${p?`<p>${fmtMd(p.text)}</p>`:''}</div></details>`;}).join('');
+  filterScore();
+}
+function filterScore(){$$('#sc-list .sc-row').forEach(r=>{r.hidden=!(ST.sc==='all'||r.dataset.k===ST.sc);});}
+function initText(){
+  const li=a=>a.map(t=>`<li>${fmtMd(t)}</li>`).join('');
+  $('#lim-list').innerHTML=li(D.limits);$('#can-list').innerHTML=li(D.can_say);$('#cant-list').innerHTML=li(D.cant_say);
+}
+
+/* ---------- boot ---------- */
+const DRAW=[];
+function redrawAll(){DRAW.forEach(f=>{try{f();}catch(e){console.error(e);}});}
+function start(saved){
+  restore(saved||{});
+  fetch('data.json').then(r=>{if(!r.ok)throw new Error('HTTP '+r.status);return r.json();}).then(d=>{
+    D=d;indexData();
+    [initSig,initData,initWhole,initExplorer,initL90,initEnds,initHide,initChecks,initUn,initScore,initText].forEach(f=>{try{f();}catch(e){console.error(f.name,e);}});
+    let lw=document.documentElement.clientWidth,t=null;
+    window.addEventListener('resize',()=>{clearTimeout(t);t=setTimeout(()=>{const w=document.documentElement.clientWidth;if(Math.abs(w-lw)>1){lw=w;redrawAll();}},120);});
+  }).catch(err=>{console.error(err);$$('[data-needs-data]').forEach(el=>{el.innerHTML='<p class="err">The results file could not be loaded. Reload the page to try again.</p>';});});
+}
+if(hot&&hot.ready)hot.ready(start);else start(hot&&hot.data?hot.data:{});
+})();
+</script>
+</body>
+</html>
