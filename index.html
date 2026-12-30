@@ -4,7 +4,6 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>FragMap protein localization</title>
-<meta name="claude:search" content="Interactive write-up of FragMap, a study of how much of a protein's location in the cell can be predicted from only a piece of its sequence. It opens with the problem, then lets you choose which part of the protein is kept and how much, compare ESM-2 language models with simple letter counting, and read a full pass and fail scorecard. Plain article layout with charts, toggles and a slider. Also described as a protein subcellular localization results page or a bioinformatics project report.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;500;600&family=Source+Serif+4:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
@@ -405,10 +404,8 @@ const ci=(a,b,f)=>'['+(f||n3)(a)+', '+(f||n3)(b)+']';
 const fmtMd=t=>esc(t).replace(/\*\*(.+?)\*\*/g,'<strong>$1</strong>').replace(/`(.+?)`/g,'<code>$1</code>').replace(/(^|[\s\[(])-(?=\d)/g,'$1'+MINUS);
 
 /* ---------- state (restored after a republish) ---------- */
-const hot=window.claude&&window.claude.hot;
 const ST={sig:'SP',wh:'f1',exp:{mode:'pieces',model:'150M',piece:'N',models:{base:1,'8M':1,'35M':1,'150M':1},fi:2},kc:{model:'150M'},pc:{k:30,model:'150M'},hd:{edit:'del',model:'150M'},vc:{model:'150M',fi:1},un:{model:'150M',setup:'all',metric:'cov'},sc:'all'};
 function restore(d){try{for(const k in d){if(d[k]&&typeof d[k]==='object'&&ST[k]&&typeof ST[k]==='object')Object.assign(ST[k],d[k]);else if(k in ST)ST[k]=d[k];}}catch(e){}}
-if(hot&&hot.snapshot)hot.snapshot(()=>ST);
 
 /* ---------- definitions ---------- */
 const MODELS={base:{label:'Letter counting (best of three)',color:'var(--m-base)',marker:'tri',dash:'6 4'},'8M':{label:'ESM-2 8M',color:'var(--m-8)',marker:'circle'},'35M':{label:'ESM-2 35M',color:'var(--m-35)',marker:'square'},'150M':{label:'ESM-2 150M',color:'var(--m-150)',marker:'diamond'}};
@@ -772,7 +769,7 @@ function start(saved){
     window.addEventListener('resize',()=>{clearTimeout(t);t=setTimeout(()=>{const w=document.documentElement.clientWidth;if(Math.abs(w-lw)>1){lw=w;redrawAll();}},120);});
   }).catch(err=>{console.error(err);$$('[data-needs-data]').forEach(el=>{el.innerHTML='<p class="err">The results file could not be loaded. Reload the page to try again.</p>';});});
 }
-if(hot&&hot.ready)hot.ready(start);else start(hot&&hot.data?hot.data:{});
+start({});
 })();
 </script>
 </body>
