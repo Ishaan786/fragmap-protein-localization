@@ -114,6 +114,7 @@ code{font:.9em ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
 .facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(13rem,1fr));gap:.9rem 1.5rem;margin:1rem 0 0;font-family:var(--sans)}
 .facts dt{font-size:.8125rem;color:var(--ink2);font-weight:500}
 .facts dd{margin:.15rem 0 0;font-size:.95rem;line-height:1.45}
+.sigx{font:400 .95rem/1.55 var(--sans);margin:1rem 0 0;max-width:46rem}
 .ends{display:flex;justify-content:space-between;font:400 .75rem var(--sans);color:var(--ink2);margin-top:.3rem}
 .bigstrip{display:block;width:100%;height:26px;margin-top:1.1rem;border-radius:3px}
 .bigstrip .track{fill:var(--wash)}
@@ -124,7 +125,9 @@ code{font:.9em ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
 </div>
 <div class="prose" style="margin-top:1.5rem">
 <p>Localization predictors usually read the whole sequence. Real sequence data is often incomplete: gene models get truncated, metagenomic assemblies break and start codons are called wrongly. A predictor used on such pieces needs to say how much of a protein it requires, and when it should not answer.</p>
-<p>FragMap asks which piece of a protein carries the most information about its location, how much of it is enough, and where a language model does worse than counting letters. The predictions were written down before any language-model result existed, and the scorecard near the end shows which of them held.</p>
+<p>FragMap asks which piece of a protein carries the most information about its location, how much of it is enough, and where a language model does worse than counting letters.</p>
+<p>It compares two kinds of method. Letter counting just counts how often each letter (amino acid) appears in the piece. ESM-2 is a language model for proteins, trained by Meta AI on millions of protein sequences. It turns a piece into a list of numbers that describe it. Both are then used in the same way to guess the location, so the comparison is about how the piece is described. The data section gives the details.</p>
+<p>The predictions were written down before any language-model result existed, and the scorecard near the end shows which of them held.</p>
 </div>
 </section>
 
@@ -139,7 +142,7 @@ code{font:.9em ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
 <div class="fig" id="cls-fig"></div>
 </div>
 <div class="prose" style="margin-top:1.5rem">
-<p>A piece is cut from a complete protein and shown to the model on its own. There are four kinds of piece, drawn here with 30% of the chain kept. The first part is the start of the chain, also called the N-terminal end, and the last part is its end.</p>
+<p>A piece is cut from a complete protein and shown to the model on its own. There are four kinds of piece, drawn here with 30% of the chain kept. You can change how much is kept with the slider in the section <a href="#explorer">What a piece can tell you</a>. The first part is the start of the chain, also called the N-terminal end, and the last part is its end.</p>
 </div>
 <div class="widget" data-needs-data><div id="piece-demo"></div></div>
 <div class="prose" style="margin-top:1.5rem">
@@ -308,7 +311,7 @@ code{font:.9em ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
 <section id="scorecard">
 <h2>Scorecard</h2>
 <div class="prose">
-<p>Eleven hypotheses, and the rule for judging each, were written down and committed to a public repository (commit 262e5b5) before any ESM-2 result existed. The file's SHA-256 starts with 6500a50a. The verdicts follow those rules as written. A failed verdict is final, because one failing cell is enough. Not decided means no part of the rule failed and one part could not be shown.</p>
+<p>Eleven hypotheses, and the rule for judging each, were written down and committed to a public repository (commit 262e5b5) before any ESM-2 result existed. The file's SHA-256 starts with 6500a50a. The verdicts follow those rules as written. A failed verdict is final, because one failing cell is enough. Partly held means some parts of the rule held, none failed and one could not be tested.</p>
 </div>
 <style>
 .sc-wrap{margin-top:1.25rem}
@@ -551,10 +554,12 @@ function initSig(){
 function renderSig(){
   const k=ST.sig,s=SIG[k],W=1000,H=26,a=s.pos[0],b=s.pos[1];
   const n=rec(D.hide,D.hide_cols).find(r=>r.model==='150M'&&r.group===k&&r.edit==='del').n;
+  const N=rec(D.perclass,D.perclass_cols).filter(r=>r.model==='150M'&&r.pieces==='whole protein').reduce((a,r)=>a+r.n_true,0);
   const hl=`<rect x="${a*W}" y="0" width="${(b-a)*W}" height="${H}" rx="2" style="fill:var(--accent);${s.dashed?'opacity:.22':''}"/>`+(s.dashed?`<rect x="${a*W+1}" y="1" width="${(b-a)*W-2}" height="${H-2}" rx="2" style="fill:none;stroke:var(--accent);stroke-width:2;stroke-dasharray:6 4"/>`:'');
   $('#sig-out').innerHTML=`<svg class="bigstrip" viewBox="0 0 ${W} ${H}" preserveAspectRatio="none" role="img" aria-label="${esc(s.name)}: ${esc(s.where)}"><rect class="track" x="0" y="0" width="${W}" height="${H}"/>${hl}</svg>
   <div class="ends"><span>Start of the chain (N-terminal end)</span><span>End of the chain (C-terminal end)</span></div>
-  <dl class="facts"><div><dt>Where it sits</dt><dd>${esc(s.where)}</dd></div><div><dt>Where it sends the protein</dt><dd>${esc(s.goes)}</dd></div><div><dt>In this study</dt><dd>${n} proteins in the data have a known ${esc(s.name.toLowerCase())} with its exact position recorded. Later on, this stretch is removed, shuffled or replaced with neutral filler letters in these proteins, and the models are checked to see whether their predictions get worse. This is in the section on hiding the signal.</dd></div></dl>
+  <dl class="facts"><div><dt>Where it sits</dt><dd>${esc(s.where)}</dd></div><div><dt>Where it sends the protein</dt><dd>${esc(s.goes)}</dd></div><div><dt>In this study</dt><dd>${n} of the ${N.toLocaleString('en-US')} proteins in the data have a known ${esc(s.name.toLowerCase())}.</dd></div></dl>
+  <p class="sigx">Each of these proteins has the exact position of its signal recorded. The section <a href="#signals">Hiding the signal</a> deletes, shuffles or replaces that stretch with filler letters, to see whether the models' predictions get worse.</p>
   <p class="sub">Schematic, not to scale.</p>`;
 }
 
@@ -732,7 +737,7 @@ const ICON={held:'<svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="t
 const vkey=v=>v==='Held'?'held':(v==='Failed'?'failed':'open');
 function initScore(){
   const cnt=k=>D.scorecard.filter(s=>k==='all'||vkey(s.verdict)===k).length;
-  $('#sc-ctl').innerHTML=seg('Show','sc-f',[['all','All ('+cnt('all')+')'],['held','Held ('+cnt('held')+')'],['failed','Failed ('+cnt('failed')+')'],['open','Not decided ('+cnt('open')+')']],ST.sc);
+  $('#sc-ctl').innerHTML=seg('Show','sc-f',[['all','All ('+cnt('all')+')'],['held','Held ('+cnt('held')+')'],['failed','Failed ('+cnt('failed')+')'],['open','Partly held ('+cnt('open')+')']],ST.sc);
   bindSeg('sc-f',v=>{ST.sc=v;filterScore();});
   $('#sc-list').innerHTML=D.scorecard.map(s=>{const k=vkey(s.verdict),p=D.plain[s.id];return `<details class="sc-row" data-k="${k}"><summary><span class="sc-id">${esc(s.id)}</span><span class="sc-pred">${esc(s.predicted)}</span><span class="pill ${k}">${ICON[k]}${esc(s.verdict)}</span></summary><div class="sc-body"><p class="nums">${fmtMd(s.numbers)}</p>${p?`<p>${fmtMd(p.text)}</p>`:''}</div></details>`;}).join('');
   filterScore();
@@ -743,13 +748,21 @@ function initText(){
   $('#lim-list').innerHTML=li(D.limits);$('#can-list').innerHTML=li(D.can_say);$('#cant-list').innerHTML=li(D.cant_say);
 }
 
+/* ---------- wording applied on the page (H3 is shown as "Partly held") ---------- */
+function applyWording(d){
+  const h3=d.scorecard.find(x=>x.id==='H3');
+  if(h3)h3.verdict='Partly held';
+  if(d.plain&&d.plain.H3){d.plain.H3.label='partly held';d.plain.H3.text='This prediction had three parts. Two held. From the first 30 residues, the 150M model finds mitochondrial, plastid and extracellular proteins far more often than from the last 30. For nucleus and cytoplasm proteins, that difference between start and end is smaller. The third part could not be tested. The last 10 residues were predicted to find peroxisomal proteins better than the first 10, but the model found none of the 216 from either end, so there was nothing to compare. No part went the wrong way, so it is not marked as failed.';}
+  d.can_say=d.can_say.map(t=>t.replace('1 undecided','1 partly held'));
+}
+
 /* ---------- boot ---------- */
 const DRAW=[];
 function redrawAll(){DRAW.forEach(f=>{try{f();}catch(e){console.error(e);}});}
 function start(saved){
   restore(saved||{});
   fetch('data.json').then(r=>{if(!r.ok)throw new Error('HTTP '+r.status);return r.json();}).then(d=>{
-    D=d;indexData();
+    D=d;applyWording(D);indexData();
     [initSig,initData,initWhole,initExplorer,initL90,initEnds,initHide,initChecks,initUn,initScore,initText].forEach(f=>{try{f();}catch(e){console.error(f.name,e);}});
     let lw=document.documentElement.clientWidth,t=null;
     window.addEventListener('resize',()=>{clearTimeout(t);t=setTimeout(()=>{const w=document.documentElement.clientWidth;if(Math.abs(w-lw)>1){lw=w;redrawAll();}},120);});
