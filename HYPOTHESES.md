@@ -1,9 +1,6 @@
 # Pre-registered hypotheses and analysis choices
 
-Written 2026-12-25, before any model result existed.
-What I had looked at when this was written: the DeepLoc 2.0 tables (row counts, class counts, partition sizes, length distribution, signal-annotation counts and position summaries). No classifier had been trained, no baseline had been run, and no protein-language-model embedding existed.
-
-To make this file count as evidence, commit it to git before running anything, so the commit timestamp fixes it.
+Written on 25th Dec, 2026 -  before any model result existed.
 
 ## Fixed analysis choices (not hypotheses)
 
