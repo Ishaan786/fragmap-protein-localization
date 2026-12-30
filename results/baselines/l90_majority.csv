@@ -1,0 +1,5 @@
+head,cut,l90,l90_lo,l90_hi,censored_at_0.1,share_boot_censored,share_boot_not_reached
+majority,N,0.1,0.1,0.1,True,1.0,0.0
+majority,C,0.1,0.1,0.1,True,1.0,0.0
+majority,M,0.1,0.1,0.1,True,1.0,0.0
+majority,S,0.1,0.1,0.1,True,1.0,0.0

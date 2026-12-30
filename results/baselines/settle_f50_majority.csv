@@ -1,0 +1,45 @@
+head,cut,class,n_proteins,right_at_full_length,f50,f50_lo,f50_hi
+majority,N,all,19129,0.2435569031313712,0.1,0.1,0.1
+majority,N,Cytoplasm,3776,0.0,,,
+majority,N,Nucleus,4659,1.0,0.1,0.1,0.1
+majority,N,Extracellular,2808,0.0,,,
+majority,N,Cell membrane,2311,0.0,,,
+majority,N,Mitochondrion,2010,0.0,,,
+majority,N,Plastid,908,0.0,,,
+majority,N,Endoplasmic reticulum,1246,0.0,,,
+majority,N,Lysosome/Vacuole,682,0.0,,,
+majority,N,Golgi apparatus,513,0.0,,,
+majority,N,Peroxisome,216,0.0,,,
+majority,C,all,19129,0.2435569031313712,0.1,0.1,0.1
+majority,C,Cytoplasm,3776,0.0,,,
+majority,C,Nucleus,4659,1.0,0.1,0.1,0.1
+majority,C,Extracellular,2808,0.0,,,
+majority,C,Cell membrane,2311,0.0,,,
+majority,C,Mitochondrion,2010,0.0,,,
+majority,C,Plastid,908,0.0,,,
+majority,C,Endoplasmic reticulum,1246,0.0,,,
+majority,C,Lysosome/Vacuole,682,0.0,,,
+majority,C,Golgi apparatus,513,0.0,,,
+majority,C,Peroxisome,216,0.0,,,
+majority,M,all,19129,0.2435569031313712,0.1,0.1,0.1
+majority,M,Cytoplasm,3776,0.0,,,
+majority,M,Nucleus,4659,1.0,0.1,0.1,0.1
+majority,M,Extracellular,2808,0.0,,,
+majority,M,Cell membrane,2311,0.0,,,
+majority,M,Mitochondrion,2010,0.0,,,
+majority,M,Plastid,908,0.0,,,
+majority,M,Endoplasmic reticulum,1246,0.0,,,
+majority,M,Lysosome/Vacuole,682,0.0,,,
+majority,M,Golgi apparatus,513,0.0,,,
+majority,M,Peroxisome,216,0.0,,,
+majority,S,all,19129,0.2435569031313712,0.1,0.1,0.1
+majority,S,Cytoplasm,3776,0.0,,,
+majority,S,Nucleus,4659,1.0,0.1,0.1,0.1
+majority,S,Extracellular,2808,0.0,,,
+majority,S,Cell membrane,2311,0.0,,,
+majority,S,Mitochondrion,2010,0.0,,,
+majority,S,Plastid,908,0.0,,,
+majority,S,Endoplasmic reticulum,1246,0.0,,,
+majority,S,Lysosome/Vacuole,682,0.0,,,
+majority,S,Golgi apparatus,513,0.0,,,
+majority,S,Peroxisome,216,0.0,,,

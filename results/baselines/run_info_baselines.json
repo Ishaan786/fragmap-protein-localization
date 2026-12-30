@@ -1,0 +1,14 @@
+{
+ "maxrss_gb": 3.86,
+ "numpy": "2.5.3",
+ "pandas": "3.0.5",
+ "python": "3.13.18",
+ "seconds_per_head": {
+  "B1": 51,
+  "B2": 1132,
+  "B3": 417
+ },
+ "seconds_total": 1650,
+ "sklearn": "1.9.1",
+ "table_hash": "30ed5cfd30f596a49bd0fa94c9db60634720ab24531934495eca8b971550b369"
+}

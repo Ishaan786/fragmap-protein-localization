@@ -1,0 +1,47 @@
+07:39:43 data built and fingerprints checked | proteins 19129 | variants 1349000 | edited sequences 14412
+07:39:50 majority class done
+07:40:30 composition features for 1349000 variants and 14412 edited sequences in 40 s
+07:40:30 === B1 ===
+07:40:31   fold 0: C=0.01 inner macro-F1 {0.01: 0.266, 0.1: 0.263, 1.0: 0.263} converged=True
+07:40:31   fold 1: C=0.01 inner macro-F1 {0.01: 0.29, 0.1: 0.287, 1.0: 0.287} converged=True
+07:40:32   fold 2: C=0.01 inner macro-F1 {0.01: 0.269, 0.1: 0.264, 1.0: 0.264} converged=True
+07:40:33   fold 3: C=1 inner macro-F1 {0.01: 0.297, 0.1: 0.298, 1.0: 0.299} converged=True
+07:40:34   fold 4: C=0.1 inner macro-F1 {0.01: 0.295, 0.1: 0.297, 1.0: 0.297} converged=True
+07:40:42   conformal head, test partition 0, calibration partition 2, train rows 11274, converged=True
+07:40:43   conformal head, test partition 1, calibration partition 3, train rows 11601, converged=True
+07:40:43   conformal head, test partition 2, calibration partition 4, train rows 11444, converged=True
+07:40:43   conformal head, test partition 3, calibration partition 0, train rows 11326, converged=True
+07:40:43   conformal head, test partition 4, calibration partition 1, train rows 11742, converged=True
+07:41:21 B1 finished in 51 s
+07:41:21 === B2 ===
+07:41:35   fold 0: C=0.01 inner macro-F1 {0.01: 0.3, 0.1: 0.294, 1.0: 0.299} converged=True
+07:41:46   fold 1: C=0.01 inner macro-F1 {0.01: 0.317, 0.1: 0.313, 1.0: 0.314} converged=True
+07:41:58   fold 2: C=0.01 inner macro-F1 {0.01: 0.289, 0.1: 0.281, 1.0: 0.285} converged=True
+07:42:17   fold 3: C=1 inner macro-F1 {0.01: 0.301, 0.1: 0.303, 1.0: 0.307} converged=True
+07:42:29   fold 4: C=0.01 inner macro-F1 {0.01: 0.292, 0.1: 0.288, 1.0: 0.29} converged=True
+07:42:38   conformal head, test partition 0, calibration partition 2, train rows 11274, converged=True
+07:42:40   conformal head, test partition 1, calibration partition 3, train rows 11601, converged=True
+07:42:42   conformal head, test partition 2, calibration partition 4, train rows 11444, converged=True
+07:42:57   conformal head, test partition 3, calibration partition 0, train rows 11326, converged=True
+07:43:08   conformal head, test partition 4, calibration partition 1, train rows 11742, converged=True
+08:00:13 B2 finished in 1132 s
+08:00:13 === B3 ===
+08:00:42   fold 0: C=1 inner macro-F1 {0.01: 0.338, 0.1: 0.337, 1.0: 0.338} converged=True
+08:01:11   fold 1: C=0.1 inner macro-F1 {0.01: 0.36, 0.1: 0.363, 1.0: 0.361} converged=True
+08:01:38   fold 2: C=0.01 inner macro-F1 {0.01: 0.347, 0.1: 0.346, 1.0: 0.345} converged=True
+08:02:07   fold 3: C=0.1 inner macro-F1 {0.01: 0.365, 0.1: 0.366, 1.0: 0.364} converged=True
+08:02:31   fold 4: C=0.01 inner macro-F1 {0.01: 0.354, 0.1: 0.351, 1.0: 0.351} converged=True
+08:02:45   conformal head, test partition 0, calibration partition 2, train rows 11274, converged=True
+08:02:46   conformal head, test partition 1, calibration partition 3, train rows 11601, converged=True
+08:02:47   conformal head, test partition 2, calibration partition 4, train rows 11444, converged=True
+08:02:48   conformal head, test partition 3, calibration partition 0, train rows 11326, converged=True
+08:02:49   conformal head, test partition 4, calibration partition 1, train rows 11742, converged=True
+08:07:10 B3 finished in 417 s
+08:07:10 done: {"python": "3.13.18", "numpy": "2.5.3", "pandas": "3.0.5", "sklearn": "1.9.1", "seconds_total": 1650, "seconds_per_head": {"B1": 51, "B2": 1132, "B3": 417}, "maxrss_gb": 3.86, "table_hash": "30ed5cfd30f596a49bd0fa94c9db60634720ab24531934495eca8b971550b369"}
+08:07:11 compared 57 saved files: {'identical': 53, 'DIFFERENT': 4}
+08:07:11 largest difference over all files: 0
+08:07:11   curves_long_B1.npz: DIFFERENT (max abs diff inf)
+08:07:11   curves_long_B2.npz: DIFFERENT (max abs diff inf)
+08:07:11   curves_long_B3.npz: DIFFERENT (max abs diff inf)
+08:07:11   curves_long_majority.npz: DIFFERENT (max abs diff inf)
+08:07:11 files only in the new run: ['run_baselines_log.txt', 'run_info_baselines.json', 'settle_f50_majority.csv', 'settle_majority.csv']

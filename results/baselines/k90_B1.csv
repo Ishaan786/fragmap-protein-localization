@@ -1,0 +1,3 @@
+head,cut,k90_residues,k90_lo,k90_hi,share_boot_not_reached_by_300
+B1,Nk,300.0,300.0,300.0,0.332
+B1,Ck,,,,1.0

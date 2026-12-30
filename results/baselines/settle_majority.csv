@@ -1,0 +1,441 @@
+head,cut,class,fraction,n_proteins,settled,settled_lo,settled_hi,accuracy,accuracy_lo,accuracy_hi
+majority,N,all,0.1,19129,0.2435569031313712,0.23749150504469652,0.24956871765382405,0.2435569031313712,0.23749150504469652,0.24956871765382405
+majority,N,all,0.2,19129,0.2435569031313712,0.23749150504469652,0.24956871765382405,0.2435569031313712,0.23749150504469652,0.24956871765382405
+majority,N,all,0.3,19129,0.2435569031313712,0.23749150504469652,0.24956871765382405,0.2435569031313712,0.23749150504469652,0.24956871765382405
+majority,N,all,0.4,19129,0.2435569031313712,0.23749150504469652,0.24956871765382405,0.2435569031313712,0.23749150504469652,0.24956871765382405
+majority,N,all,0.5,19129,0.2435569031313712,0.23749150504469652,0.24956871765382405,0.2435569031313712,0.23749150504469652,0.24956871765382405
+majority,N,all,0.6,19129,0.2435569031313712,0.23749150504469652,0.24956871765382405,0.2435569031313712,0.23749150504469652,0.24956871765382405
+majority,N,all,0.7,19129,0.2435569031313712,0.23749150504469652,0.24956871765382405,0.2435569031313712,0.23749150504469652,0.24956871765382405
+majority,N,all,0.8,19129,0.2435569031313712,0.23749150504469652,0.24956871765382405,0.2435569031313712,0.23749150504469652,0.24956871765382405
+majority,N,all,0.9,19129,0.2435569031313712,0.23749150504469652,0.24956871765382405,0.2435569031313712,0.23749150504469652,0.24956871765382405
+majority,N,all,1.0,19129,0.2435569031313712,0.23749150504469652,0.24956871765382405,0.2435569031313712,0.23749150504469652,0.24956871765382405
+majority,N,Cytoplasm,0.1,3776,0.0,0.0,0.0,0.0,0.0,0.0
+majority,N,Cytoplasm,0.2,3776,0.0,0.0,0.0,0.0,0.0,0.0
+majority,N,Cytoplasm,0.3,3776,0.0,0.0,0.0,0.0,0.0,0.0
+majority,N,Cytoplasm,0.4,3776,0.0,0.0,0.0,0.0,0.0,0.0
+majority,N,Cytoplasm,0.5,3776,0.0,0.0,0.0,0.0,0.0,0.0
+majority,N,Cytoplasm,0.6,3776,0.0,0.0,0.0,0.0,0.0,0.0
+majority,N,Cytoplasm,0.7,3776,0.0,0.0,0.0,0.0,0.0,0.0
+majority,N,Cytoplasm,0.8,3776,0.0,0.0,0.0,0.0,0.0,0.0
+majority,N,Cytoplasm,0.9,3776,0.0,0.0,0.0,0.0,0.0,0.0
+majority,N,Cytoplasm,1.0,3776,0.0,0.0,0.0,0.0,0.0,0.0
+majority,N,Nucleus,0.1,4659,1.0,1.0,1.0,1.0,1.0,1.0
+majority,N,Nucleus,0.2,4659,1.0,1.0,1.0,1.0,1.0,1.0
+majority,N,Nucleus,0.3,4659,1.0,1.0,1.0,1.0,1.0,1.0
+majority,N,Nucleus,0.4,4659,1.0,1.0,1.0,1.0,1.0,1.0
+majority,N,Nucleus,0.5,4659,1.0,1.0,1.0,1.0,1.0,1.0
+majority,N,Nucleus,0.6,4659,1.0,1.0,1.0,1.0,1.0,1.0
+majority,N,Nucleus,0.7,4659,1.0,1.0,1.0,1.0,1.0,1.0
+majority,N,Nucleus,0.8,4659,1.0,1.0,1.0,1.0,1.0,1.0
+majority,N,Nucleus,0.9,4659,1.0,1.0,1.0,1.0,1.0,1.0
+majority,N,Nucleus,1.0,4659,1.0,1.0,1.0,1.0,1.0,1.0
+majority,N,Extracellular,0.1,2808,0.0,0.0,0.0,0.0,0.0,0.0
+majority,N,Extracellular,0.2,2808,0.0,0.0,0.0,0.0,0.0,0.0
+majority,N,Extracellular,0.3,2808,0.0,0.0,0.0,0.0,0.0,0.0
+majority,N,Extracellular,0.4,2808,0.0,0.0,0.0,0.0,0.0,0.0
+majority,N,Extracellular,0.5,2808,0.0,0.0,0.0,0.0,0.0,0.0
+majority,N,Extracellular,0.6,2808,0.0,0.0,0.0,0.0,0.0,0.0
+majority,N,Extracellular,0.7,2808,0.0,0.0,0.0,0.0,0.0,0.0
+majority,N,Extracellular,0.8,2808,0.0,0.0,0.0,0.0,0.0,0.0
+majority,N,Extracellular,0.9,2808,0.0,0.0,0.0,0.0,0.0,0.0
+majority,N,Extracellular,1.0,2808,0.0,0.0,0.0,0.0,0.0,0.0
+majority,N,Cell membrane,0.1,2311,0.0,0.0,0.0,0.0,0.0,0.0
+majority,N,Cell membrane,0.2,2311,0.0,0.0,0.0,0.0,0.0,0.0
+majority,N,Cell membrane,0.3,2311,0.0,0.0,0.0,0.0,0.0,0.0
+majority,N,Cell membrane,0.4,2311,0.0,0.0,0.0,0.0,0.0,0.0
+majority,N,Cell membrane,0.5,2311,0.0,0.0,0.0,0.0,0.0,0.0
+majority,N,Cell membrane,0.6,2311,0.0,0.0,0.0,0.0,0.0,0.0
+majority,N,Cell membrane,0.7,2311,0.0,0.0,0.0,0.0,0.0,0.0
+majority,N,Cell membrane,0.8,2311,0.0,0.0,0.0,0.0,0.0,0.0
+majority,N,Cell membrane,0.9,2311,0.0,0.0,0.0,0.0,0.0,0.0
+majority,N,Cell membrane,1.0,2311,0.0,0.0,0.0,0.0,0.0,0.0
+majority,N,Mitochondrion,0.1,2010,0.0,0.0,0.0,0.0,0.0,0.0
+majority,N,Mitochondrion,0.2,2010,0.0,0.0,0.0,0.0,0.0,0.0
+majority,N,Mitochondrion,0.3,2010,0.0,0.0,0.0,0.0,0.0,0.0
+majority,N,Mitochondrion,0.4,2010,0.0,0.0,0.0,0.0,0.0,0.0
+majority,N,Mitochondrion,0.5,2010,0.0,0.0,0.0,0.0,0.0,0.0
+majority,N,Mitochondrion,0.6,2010,0.0,0.0,0.0,0.0,0.0,0.0
+majority,N,Mitochondrion,0.7,2010,0.0,0.0,0.0,0.0,0.0,0.0
+majority,N,Mitochondrion,0.8,2010,0.0,0.0,0.0,0.0,0.0,0.0
+majority,N,Mitochondrion,0.9,2010,0.0,0.0,0.0,0.0,0.0,0.0
+majority,N,Mitochondrion,1.0,2010,0.0,0.0,0.0,0.0,0.0,0.0
+majority,N,Plastid,0.1,908,0.0,0.0,0.0,0.0,0.0,0.0
+majority,N,Plastid,0.2,908,0.0,0.0,0.0,0.0,0.0,0.0
+majority,N,Plastid,0.3,908,0.0,0.0,0.0,0.0,0.0,0.0
+majority,N,Plastid,0.4,908,0.0,0.0,0.0,0.0,0.0,0.0
+majority,N,Plastid,0.5,908,0.0,0.0,0.0,0.0,0.0,0.0
+majority,N,Plastid,0.6,908,0.0,0.0,0.0,0.0,0.0,0.0
+majority,N,Plastid,0.7,908,0.0,0.0,0.0,0.0,0.0,0.0
+majority,N,Plastid,0.8,908,0.0,0.0,0.0,0.0,0.0,0.0
+majority,N,Plastid,0.9,908,0.0,0.0,0.0,0.0,0.0,0.0
+majority,N,Plastid,1.0,908,0.0,0.0,0.0,0.0,0.0,0.0
+majority,N,Endoplasmic reticulum,0.1,1246,0.0,0.0,0.0,0.0,0.0,0.0
+majority,N,Endoplasmic reticulum,0.2,1246,0.0,0.0,0.0,0.0,0.0,0.0
+majority,N,Endoplasmic reticulum,0.3,1246,0.0,0.0,0.0,0.0,0.0,0.0
+majority,N,Endoplasmic reticulum,0.4,1246,0.0,0.0,0.0,0.0,0.0,0.0
+majority,N,Endoplasmic reticulum,0.5,1246,0.0,0.0,0.0,0.0,0.0,0.0
+majority,N,Endoplasmic reticulum,0.6,1246,0.0,0.0,0.0,0.0,0.0,0.0
+majority,N,Endoplasmic reticulum,0.7,1246,0.0,0.0,0.0,0.0,0.0,0.0
+majority,N,Endoplasmic reticulum,0.8,1246,0.0,0.0,0.0,0.0,0.0,0.0
+majority,N,Endoplasmic reticulum,0.9,1246,0.0,0.0,0.0,0.0,0.0,0.0
+majority,N,Endoplasmic reticulum,1.0,1246,0.0,0.0,0.0,0.0,0.0,0.0
+majority,N,Lysosome/Vacuole,0.1,682,0.0,0.0,0.0,0.0,0.0,0.0
+majority,N,Lysosome/Vacuole,0.2,682,0.0,0.0,0.0,0.0,0.0,0.0
+majority,N,Lysosome/Vacuole,0.3,682,0.0,0.0,0.0,0.0,0.0,0.0
+majority,N,Lysosome/Vacuole,0.4,682,0.0,0.0,0.0,0.0,0.0,0.0
+majority,N,Lysosome/Vacuole,0.5,682,0.0,0.0,0.0,0.0,0.0,0.0
+majority,N,Lysosome/Vacuole,0.6,682,0.0,0.0,0.0,0.0,0.0,0.0
+majority,N,Lysosome/Vacuole,0.7,682,0.0,0.0,0.0,0.0,0.0,0.0
+majority,N,Lysosome/Vacuole,0.8,682,0.0,0.0,0.0,0.0,0.0,0.0
+majority,N,Lysosome/Vacuole,0.9,682,0.0,0.0,0.0,0.0,0.0,0.0
+majority,N,Lysosome/Vacuole,1.0,682,0.0,0.0,0.0,0.0,0.0,0.0
+majority,N,Golgi apparatus,0.1,513,0.0,0.0,0.0,0.0,0.0,0.0
+majority,N,Golgi apparatus,0.2,513,0.0,0.0,0.0,0.0,0.0,0.0
+majority,N,Golgi apparatus,0.3,513,0.0,0.0,0.0,0.0,0.0,0.0
+majority,N,Golgi apparatus,0.4,513,0.0,0.0,0.0,0.0,0.0,0.0
+majority,N,Golgi apparatus,0.5,513,0.0,0.0,0.0,0.0,0.0,0.0
+majority,N,Golgi apparatus,0.6,513,0.0,0.0,0.0,0.0,0.0,0.0
+majority,N,Golgi apparatus,0.7,513,0.0,0.0,0.0,0.0,0.0,0.0
+majority,N,Golgi apparatus,0.8,513,0.0,0.0,0.0,0.0,0.0,0.0
+majority,N,Golgi apparatus,0.9,513,0.0,0.0,0.0,0.0,0.0,0.0
+majority,N,Golgi apparatus,1.0,513,0.0,0.0,0.0,0.0,0.0,0.0
+majority,N,Peroxisome,0.1,216,0.0,0.0,0.0,0.0,0.0,0.0
+majority,N,Peroxisome,0.2,216,0.0,0.0,0.0,0.0,0.0,0.0
+majority,N,Peroxisome,0.3,216,0.0,0.0,0.0,0.0,0.0,0.0
+majority,N,Peroxisome,0.4,216,0.0,0.0,0.0,0.0,0.0,0.0
+majority,N,Peroxisome,0.5,216,0.0,0.0,0.0,0.0,0.0,0.0
+majority,N,Peroxisome,0.6,216,0.0,0.0,0.0,0.0,0.0,0.0
+majority,N,Peroxisome,0.7,216,0.0,0.0,0.0,0.0,0.0,0.0
+majority,N,Peroxisome,0.8,216,0.0,0.0,0.0,0.0,0.0,0.0
+majority,N,Peroxisome,0.9,216,0.0,0.0,0.0,0.0,0.0,0.0
+majority,N,Peroxisome,1.0,216,0.0,0.0,0.0,0.0,0.0,0.0
+majority,C,all,0.1,19129,0.2435569031313712,0.23749150504469652,0.24956871765382405,0.2435569031313712,0.23749150504469652,0.24956871765382405
+majority,C,all,0.2,19129,0.2435569031313712,0.23749150504469652,0.24956871765382405,0.2435569031313712,0.23749150504469652,0.24956871765382405
+majority,C,all,0.3,19129,0.2435569031313712,0.23749150504469652,0.24956871765382405,0.2435569031313712,0.23749150504469652,0.24956871765382405
+majority,C,all,0.4,19129,0.2435569031313712,0.23749150504469652,0.24956871765382405,0.2435569031313712,0.23749150504469652,0.24956871765382405
+majority,C,all,0.5,19129,0.2435569031313712,0.23749150504469652,0.24956871765382405,0.2435569031313712,0.23749150504469652,0.24956871765382405
+majority,C,all,0.6,19129,0.2435569031313712,0.23749150504469652,0.24956871765382405,0.2435569031313712,0.23749150504469652,0.24956871765382405
+majority,C,all,0.7,19129,0.2435569031313712,0.23749150504469652,0.24956871765382405,0.2435569031313712,0.23749150504469652,0.24956871765382405
+majority,C,all,0.8,19129,0.2435569031313712,0.23749150504469652,0.24956871765382405,0.2435569031313712,0.23749150504469652,0.24956871765382405
+majority,C,all,0.9,19129,0.2435569031313712,0.23749150504469652,0.24956871765382405,0.2435569031313712,0.23749150504469652,0.24956871765382405
+majority,C,all,1.0,19129,0.2435569031313712,0.23749150504469652,0.24956871765382405,0.2435569031313712,0.23749150504469652,0.24956871765382405
+majority,C,Cytoplasm,0.1,3776,0.0,0.0,0.0,0.0,0.0,0.0
+majority,C,Cytoplasm,0.2,3776,0.0,0.0,0.0,0.0,0.0,0.0
+majority,C,Cytoplasm,0.3,3776,0.0,0.0,0.0,0.0,0.0,0.0
+majority,C,Cytoplasm,0.4,3776,0.0,0.0,0.0,0.0,0.0,0.0
+majority,C,Cytoplasm,0.5,3776,0.0,0.0,0.0,0.0,0.0,0.0
+majority,C,Cytoplasm,0.6,3776,0.0,0.0,0.0,0.0,0.0,0.0
+majority,C,Cytoplasm,0.7,3776,0.0,0.0,0.0,0.0,0.0,0.0
+majority,C,Cytoplasm,0.8,3776,0.0,0.0,0.0,0.0,0.0,0.0
+majority,C,Cytoplasm,0.9,3776,0.0,0.0,0.0,0.0,0.0,0.0
+majority,C,Cytoplasm,1.0,3776,0.0,0.0,0.0,0.0,0.0,0.0
+majority,C,Nucleus,0.1,4659,1.0,1.0,1.0,1.0,1.0,1.0
+majority,C,Nucleus,0.2,4659,1.0,1.0,1.0,1.0,1.0,1.0
+majority,C,Nucleus,0.3,4659,1.0,1.0,1.0,1.0,1.0,1.0
+majority,C,Nucleus,0.4,4659,1.0,1.0,1.0,1.0,1.0,1.0
+majority,C,Nucleus,0.5,4659,1.0,1.0,1.0,1.0,1.0,1.0
+majority,C,Nucleus,0.6,4659,1.0,1.0,1.0,1.0,1.0,1.0
+majority,C,Nucleus,0.7,4659,1.0,1.0,1.0,1.0,1.0,1.0
+majority,C,Nucleus,0.8,4659,1.0,1.0,1.0,1.0,1.0,1.0
+majority,C,Nucleus,0.9,4659,1.0,1.0,1.0,1.0,1.0,1.0
+majority,C,Nucleus,1.0,4659,1.0,1.0,1.0,1.0,1.0,1.0
+majority,C,Extracellular,0.1,2808,0.0,0.0,0.0,0.0,0.0,0.0
+majority,C,Extracellular,0.2,2808,0.0,0.0,0.0,0.0,0.0,0.0
+majority,C,Extracellular,0.3,2808,0.0,0.0,0.0,0.0,0.0,0.0
+majority,C,Extracellular,0.4,2808,0.0,0.0,0.0,0.0,0.0,0.0
+majority,C,Extracellular,0.5,2808,0.0,0.0,0.0,0.0,0.0,0.0
+majority,C,Extracellular,0.6,2808,0.0,0.0,0.0,0.0,0.0,0.0
+majority,C,Extracellular,0.7,2808,0.0,0.0,0.0,0.0,0.0,0.0
+majority,C,Extracellular,0.8,2808,0.0,0.0,0.0,0.0,0.0,0.0
+majority,C,Extracellular,0.9,2808,0.0,0.0,0.0,0.0,0.0,0.0
+majority,C,Extracellular,1.0,2808,0.0,0.0,0.0,0.0,0.0,0.0
+majority,C,Cell membrane,0.1,2311,0.0,0.0,0.0,0.0,0.0,0.0
+majority,C,Cell membrane,0.2,2311,0.0,0.0,0.0,0.0,0.0,0.0
+majority,C,Cell membrane,0.3,2311,0.0,0.0,0.0,0.0,0.0,0.0
+majority,C,Cell membrane,0.4,2311,0.0,0.0,0.0,0.0,0.0,0.0
+majority,C,Cell membrane,0.5,2311,0.0,0.0,0.0,0.0,0.0,0.0
+majority,C,Cell membrane,0.6,2311,0.0,0.0,0.0,0.0,0.0,0.0
+majority,C,Cell membrane,0.7,2311,0.0,0.0,0.0,0.0,0.0,0.0
+majority,C,Cell membrane,0.8,2311,0.0,0.0,0.0,0.0,0.0,0.0
+majority,C,Cell membrane,0.9,2311,0.0,0.0,0.0,0.0,0.0,0.0
+majority,C,Cell membrane,1.0,2311,0.0,0.0,0.0,0.0,0.0,0.0
+majority,C,Mitochondrion,0.1,2010,0.0,0.0,0.0,0.0,0.0,0.0
+majority,C,Mitochondrion,0.2,2010,0.0,0.0,0.0,0.0,0.0,0.0
+majority,C,Mitochondrion,0.3,2010,0.0,0.0,0.0,0.0,0.0,0.0
+majority,C,Mitochondrion,0.4,2010,0.0,0.0,0.0,0.0,0.0,0.0
+majority,C,Mitochondrion,0.5,2010,0.0,0.0,0.0,0.0,0.0,0.0
+majority,C,Mitochondrion,0.6,2010,0.0,0.0,0.0,0.0,0.0,0.0
+majority,C,Mitochondrion,0.7,2010,0.0,0.0,0.0,0.0,0.0,0.0
+majority,C,Mitochondrion,0.8,2010,0.0,0.0,0.0,0.0,0.0,0.0
+majority,C,Mitochondrion,0.9,2010,0.0,0.0,0.0,0.0,0.0,0.0
+majority,C,Mitochondrion,1.0,2010,0.0,0.0,0.0,0.0,0.0,0.0
+majority,C,Plastid,0.1,908,0.0,0.0,0.0,0.0,0.0,0.0
+majority,C,Plastid,0.2,908,0.0,0.0,0.0,0.0,0.0,0.0
+majority,C,Plastid,0.3,908,0.0,0.0,0.0,0.0,0.0,0.0
+majority,C,Plastid,0.4,908,0.0,0.0,0.0,0.0,0.0,0.0
+majority,C,Plastid,0.5,908,0.0,0.0,0.0,0.0,0.0,0.0
+majority,C,Plastid,0.6,908,0.0,0.0,0.0,0.0,0.0,0.0
+majority,C,Plastid,0.7,908,0.0,0.0,0.0,0.0,0.0,0.0
+majority,C,Plastid,0.8,908,0.0,0.0,0.0,0.0,0.0,0.0
+majority,C,Plastid,0.9,908,0.0,0.0,0.0,0.0,0.0,0.0
+majority,C,Plastid,1.0,908,0.0,0.0,0.0,0.0,0.0,0.0
+majority,C,Endoplasmic reticulum,0.1,1246,0.0,0.0,0.0,0.0,0.0,0.0
+majority,C,Endoplasmic reticulum,0.2,1246,0.0,0.0,0.0,0.0,0.0,0.0
+majority,C,Endoplasmic reticulum,0.3,1246,0.0,0.0,0.0,0.0,0.0,0.0
+majority,C,Endoplasmic reticulum,0.4,1246,0.0,0.0,0.0,0.0,0.0,0.0
+majority,C,Endoplasmic reticulum,0.5,1246,0.0,0.0,0.0,0.0,0.0,0.0
+majority,C,Endoplasmic reticulum,0.6,1246,0.0,0.0,0.0,0.0,0.0,0.0
+majority,C,Endoplasmic reticulum,0.7,1246,0.0,0.0,0.0,0.0,0.0,0.0
+majority,C,Endoplasmic reticulum,0.8,1246,0.0,0.0,0.0,0.0,0.0,0.0
+majority,C,Endoplasmic reticulum,0.9,1246,0.0,0.0,0.0,0.0,0.0,0.0
+majority,C,Endoplasmic reticulum,1.0,1246,0.0,0.0,0.0,0.0,0.0,0.0
+majority,C,Lysosome/Vacuole,0.1,682,0.0,0.0,0.0,0.0,0.0,0.0
+majority,C,Lysosome/Vacuole,0.2,682,0.0,0.0,0.0,0.0,0.0,0.0
+majority,C,Lysosome/Vacuole,0.3,682,0.0,0.0,0.0,0.0,0.0,0.0
+majority,C,Lysosome/Vacuole,0.4,682,0.0,0.0,0.0,0.0,0.0,0.0
+majority,C,Lysosome/Vacuole,0.5,682,0.0,0.0,0.0,0.0,0.0,0.0
+majority,C,Lysosome/Vacuole,0.6,682,0.0,0.0,0.0,0.0,0.0,0.0
+majority,C,Lysosome/Vacuole,0.7,682,0.0,0.0,0.0,0.0,0.0,0.0
+majority,C,Lysosome/Vacuole,0.8,682,0.0,0.0,0.0,0.0,0.0,0.0
+majority,C,Lysosome/Vacuole,0.9,682,0.0,0.0,0.0,0.0,0.0,0.0
+majority,C,Lysosome/Vacuole,1.0,682,0.0,0.0,0.0,0.0,0.0,0.0
+majority,C,Golgi apparatus,0.1,513,0.0,0.0,0.0,0.0,0.0,0.0
+majority,C,Golgi apparatus,0.2,513,0.0,0.0,0.0,0.0,0.0,0.0
+majority,C,Golgi apparatus,0.3,513,0.0,0.0,0.0,0.0,0.0,0.0
+majority,C,Golgi apparatus,0.4,513,0.0,0.0,0.0,0.0,0.0,0.0
+majority,C,Golgi apparatus,0.5,513,0.0,0.0,0.0,0.0,0.0,0.0
+majority,C,Golgi apparatus,0.6,513,0.0,0.0,0.0,0.0,0.0,0.0
+majority,C,Golgi apparatus,0.7,513,0.0,0.0,0.0,0.0,0.0,0.0
+majority,C,Golgi apparatus,0.8,513,0.0,0.0,0.0,0.0,0.0,0.0
+majority,C,Golgi apparatus,0.9,513,0.0,0.0,0.0,0.0,0.0,0.0
+majority,C,Golgi apparatus,1.0,513,0.0,0.0,0.0,0.0,0.0,0.0
+majority,C,Peroxisome,0.1,216,0.0,0.0,0.0,0.0,0.0,0.0
+majority,C,Peroxisome,0.2,216,0.0,0.0,0.0,0.0,0.0,0.0
+majority,C,Peroxisome,0.3,216,0.0,0.0,0.0,0.0,0.0,0.0
+majority,C,Peroxisome,0.4,216,0.0,0.0,0.0,0.0,0.0,0.0
+majority,C,Peroxisome,0.5,216,0.0,0.0,0.0,0.0,0.0,0.0
+majority,C,Peroxisome,0.6,216,0.0,0.0,0.0,0.0,0.0,0.0
+majority,C,Peroxisome,0.7,216,0.0,0.0,0.0,0.0,0.0,0.0
+majority,C,Peroxisome,0.8,216,0.0,0.0,0.0,0.0,0.0,0.0
+majority,C,Peroxisome,0.9,216,0.0,0.0,0.0,0.0,0.0,0.0
+majority,C,Peroxisome,1.0,216,0.0,0.0,0.0,0.0,0.0,0.0
+majority,M,all,0.1,19129,0.2435569031313712,0.23749150504469652,0.24956871765382405,0.2435569031313712,0.23749150504469652,0.24956871765382405
+majority,M,all,0.2,19129,0.2435569031313712,0.23749150504469652,0.24956871765382405,0.2435569031313712,0.23749150504469652,0.24956871765382405
+majority,M,all,0.3,19129,0.2435569031313712,0.23749150504469652,0.24956871765382405,0.2435569031313712,0.23749150504469652,0.24956871765382405
+majority,M,all,0.4,19129,0.2435569031313712,0.23749150504469652,0.24956871765382405,0.2435569031313712,0.23749150504469652,0.24956871765382405
+majority,M,all,0.5,19129,0.2435569031313712,0.23749150504469652,0.24956871765382405,0.2435569031313712,0.23749150504469652,0.24956871765382405
+majority,M,all,0.6,19129,0.2435569031313712,0.23749150504469652,0.24956871765382405,0.2435569031313712,0.23749150504469652,0.24956871765382405
+majority,M,all,0.7,19129,0.2435569031313712,0.23749150504469652,0.24956871765382405,0.2435569031313712,0.23749150504469652,0.24956871765382405
+majority,M,all,0.8,19129,0.2435569031313712,0.23749150504469652,0.24956871765382405,0.2435569031313712,0.23749150504469652,0.24956871765382405
+majority,M,all,0.9,19129,0.2435569031313712,0.23749150504469652,0.24956871765382405,0.2435569031313712,0.23749150504469652,0.24956871765382405
+majority,M,all,1.0,19129,0.2435569031313712,0.23749150504469652,0.24956871765382405,0.2435569031313712,0.23749150504469652,0.24956871765382405
+majority,M,Cytoplasm,0.1,3776,0.0,0.0,0.0,0.0,0.0,0.0
+majority,M,Cytoplasm,0.2,3776,0.0,0.0,0.0,0.0,0.0,0.0
+majority,M,Cytoplasm,0.3,3776,0.0,0.0,0.0,0.0,0.0,0.0
+majority,M,Cytoplasm,0.4,3776,0.0,0.0,0.0,0.0,0.0,0.0
+majority,M,Cytoplasm,0.5,3776,0.0,0.0,0.0,0.0,0.0,0.0
+majority,M,Cytoplasm,0.6,3776,0.0,0.0,0.0,0.0,0.0,0.0
+majority,M,Cytoplasm,0.7,3776,0.0,0.0,0.0,0.0,0.0,0.0
+majority,M,Cytoplasm,0.8,3776,0.0,0.0,0.0,0.0,0.0,0.0
+majority,M,Cytoplasm,0.9,3776,0.0,0.0,0.0,0.0,0.0,0.0
+majority,M,Cytoplasm,1.0,3776,0.0,0.0,0.0,0.0,0.0,0.0
+majority,M,Nucleus,0.1,4659,1.0,1.0,1.0,1.0,1.0,1.0
+majority,M,Nucleus,0.2,4659,1.0,1.0,1.0,1.0,1.0,1.0
+majority,M,Nucleus,0.3,4659,1.0,1.0,1.0,1.0,1.0,1.0
+majority,M,Nucleus,0.4,4659,1.0,1.0,1.0,1.0,1.0,1.0
+majority,M,Nucleus,0.5,4659,1.0,1.0,1.0,1.0,1.0,1.0
+majority,M,Nucleus,0.6,4659,1.0,1.0,1.0,1.0,1.0,1.0
+majority,M,Nucleus,0.7,4659,1.0,1.0,1.0,1.0,1.0,1.0
+majority,M,Nucleus,0.8,4659,1.0,1.0,1.0,1.0,1.0,1.0
+majority,M,Nucleus,0.9,4659,1.0,1.0,1.0,1.0,1.0,1.0
+majority,M,Nucleus,1.0,4659,1.0,1.0,1.0,1.0,1.0,1.0
+majority,M,Extracellular,0.1,2808,0.0,0.0,0.0,0.0,0.0,0.0
+majority,M,Extracellular,0.2,2808,0.0,0.0,0.0,0.0,0.0,0.0
+majority,M,Extracellular,0.3,2808,0.0,0.0,0.0,0.0,0.0,0.0
+majority,M,Extracellular,0.4,2808,0.0,0.0,0.0,0.0,0.0,0.0
+majority,M,Extracellular,0.5,2808,0.0,0.0,0.0,0.0,0.0,0.0
+majority,M,Extracellular,0.6,2808,0.0,0.0,0.0,0.0,0.0,0.0
+majority,M,Extracellular,0.7,2808,0.0,0.0,0.0,0.0,0.0,0.0
+majority,M,Extracellular,0.8,2808,0.0,0.0,0.0,0.0,0.0,0.0
+majority,M,Extracellular,0.9,2808,0.0,0.0,0.0,0.0,0.0,0.0
+majority,M,Extracellular,1.0,2808,0.0,0.0,0.0,0.0,0.0,0.0
+majority,M,Cell membrane,0.1,2311,0.0,0.0,0.0,0.0,0.0,0.0
+majority,M,Cell membrane,0.2,2311,0.0,0.0,0.0,0.0,0.0,0.0
+majority,M,Cell membrane,0.3,2311,0.0,0.0,0.0,0.0,0.0,0.0
+majority,M,Cell membrane,0.4,2311,0.0,0.0,0.0,0.0,0.0,0.0
+majority,M,Cell membrane,0.5,2311,0.0,0.0,0.0,0.0,0.0,0.0
+majority,M,Cell membrane,0.6,2311,0.0,0.0,0.0,0.0,0.0,0.0
+majority,M,Cell membrane,0.7,2311,0.0,0.0,0.0,0.0,0.0,0.0
+majority,M,Cell membrane,0.8,2311,0.0,0.0,0.0,0.0,0.0,0.0
+majority,M,Cell membrane,0.9,2311,0.0,0.0,0.0,0.0,0.0,0.0
+majority,M,Cell membrane,1.0,2311,0.0,0.0,0.0,0.0,0.0,0.0
+majority,M,Mitochondrion,0.1,2010,0.0,0.0,0.0,0.0,0.0,0.0
+majority,M,Mitochondrion,0.2,2010,0.0,0.0,0.0,0.0,0.0,0.0
+majority,M,Mitochondrion,0.3,2010,0.0,0.0,0.0,0.0,0.0,0.0
+majority,M,Mitochondrion,0.4,2010,0.0,0.0,0.0,0.0,0.0,0.0
+majority,M,Mitochondrion,0.5,2010,0.0,0.0,0.0,0.0,0.0,0.0
+majority,M,Mitochondrion,0.6,2010,0.0,0.0,0.0,0.0,0.0,0.0
+majority,M,Mitochondrion,0.7,2010,0.0,0.0,0.0,0.0,0.0,0.0
+majority,M,Mitochondrion,0.8,2010,0.0,0.0,0.0,0.0,0.0,0.0
+majority,M,Mitochondrion,0.9,2010,0.0,0.0,0.0,0.0,0.0,0.0
+majority,M,Mitochondrion,1.0,2010,0.0,0.0,0.0,0.0,0.0,0.0
+majority,M,Plastid,0.1,908,0.0,0.0,0.0,0.0,0.0,0.0
+majority,M,Plastid,0.2,908,0.0,0.0,0.0,0.0,0.0,0.0
+majority,M,Plastid,0.3,908,0.0,0.0,0.0,0.0,0.0,0.0
+majority,M,Plastid,0.4,908,0.0,0.0,0.0,0.0,0.0,0.0
+majority,M,Plastid,0.5,908,0.0,0.0,0.0,0.0,0.0,0.0
+majority,M,Plastid,0.6,908,0.0,0.0,0.0,0.0,0.0,0.0
+majority,M,Plastid,0.7,908,0.0,0.0,0.0,0.0,0.0,0.0
+majority,M,Plastid,0.8,908,0.0,0.0,0.0,0.0,0.0,0.0
+majority,M,Plastid,0.9,908,0.0,0.0,0.0,0.0,0.0,0.0
+majority,M,Plastid,1.0,908,0.0,0.0,0.0,0.0,0.0,0.0
+majority,M,Endoplasmic reticulum,0.1,1246,0.0,0.0,0.0,0.0,0.0,0.0
+majority,M,Endoplasmic reticulum,0.2,1246,0.0,0.0,0.0,0.0,0.0,0.0
+majority,M,Endoplasmic reticulum,0.3,1246,0.0,0.0,0.0,0.0,0.0,0.0
+majority,M,Endoplasmic reticulum,0.4,1246,0.0,0.0,0.0,0.0,0.0,0.0
+majority,M,Endoplasmic reticulum,0.5,1246,0.0,0.0,0.0,0.0,0.0,0.0
+majority,M,Endoplasmic reticulum,0.6,1246,0.0,0.0,0.0,0.0,0.0,0.0
+majority,M,Endoplasmic reticulum,0.7,1246,0.0,0.0,0.0,0.0,0.0,0.0
+majority,M,Endoplasmic reticulum,0.8,1246,0.0,0.0,0.0,0.0,0.0,0.0
+majority,M,Endoplasmic reticulum,0.9,1246,0.0,0.0,0.0,0.0,0.0,0.0
+majority,M,Endoplasmic reticulum,1.0,1246,0.0,0.0,0.0,0.0,0.0,0.0
+majority,M,Lysosome/Vacuole,0.1,682,0.0,0.0,0.0,0.0,0.0,0.0
+majority,M,Lysosome/Vacuole,0.2,682,0.0,0.0,0.0,0.0,0.0,0.0
+majority,M,Lysosome/Vacuole,0.3,682,0.0,0.0,0.0,0.0,0.0,0.0
+majority,M,Lysosome/Vacuole,0.4,682,0.0,0.0,0.0,0.0,0.0,0.0
+majority,M,Lysosome/Vacuole,0.5,682,0.0,0.0,0.0,0.0,0.0,0.0
+majority,M,Lysosome/Vacuole,0.6,682,0.0,0.0,0.0,0.0,0.0,0.0
+majority,M,Lysosome/Vacuole,0.7,682,0.0,0.0,0.0,0.0,0.0,0.0
+majority,M,Lysosome/Vacuole,0.8,682,0.0,0.0,0.0,0.0,0.0,0.0
+majority,M,Lysosome/Vacuole,0.9,682,0.0,0.0,0.0,0.0,0.0,0.0
+majority,M,Lysosome/Vacuole,1.0,682,0.0,0.0,0.0,0.0,0.0,0.0
+majority,M,Golgi apparatus,0.1,513,0.0,0.0,0.0,0.0,0.0,0.0
+majority,M,Golgi apparatus,0.2,513,0.0,0.0,0.0,0.0,0.0,0.0
+majority,M,Golgi apparatus,0.3,513,0.0,0.0,0.0,0.0,0.0,0.0
+majority,M,Golgi apparatus,0.4,513,0.0,0.0,0.0,0.0,0.0,0.0
+majority,M,Golgi apparatus,0.5,513,0.0,0.0,0.0,0.0,0.0,0.0
+majority,M,Golgi apparatus,0.6,513,0.0,0.0,0.0,0.0,0.0,0.0
+majority,M,Golgi apparatus,0.7,513,0.0,0.0,0.0,0.0,0.0,0.0
+majority,M,Golgi apparatus,0.8,513,0.0,0.0,0.0,0.0,0.0,0.0
+majority,M,Golgi apparatus,0.9,513,0.0,0.0,0.0,0.0,0.0,0.0
+majority,M,Golgi apparatus,1.0,513,0.0,0.0,0.0,0.0,0.0,0.0
+majority,M,Peroxisome,0.1,216,0.0,0.0,0.0,0.0,0.0,0.0
+majority,M,Peroxisome,0.2,216,0.0,0.0,0.0,0.0,0.0,0.0
+majority,M,Peroxisome,0.3,216,0.0,0.0,0.0,0.0,0.0,0.0
+majority,M,Peroxisome,0.4,216,0.0,0.0,0.0,0.0,0.0,0.0
+majority,M,Peroxisome,0.5,216,0.0,0.0,0.0,0.0,0.0,0.0
+majority,M,Peroxisome,0.6,216,0.0,0.0,0.0,0.0,0.0,0.0
+majority,M,Peroxisome,0.7,216,0.0,0.0,0.0,0.0,0.0,0.0
+majority,M,Peroxisome,0.8,216,0.0,0.0,0.0,0.0,0.0,0.0
+majority,M,Peroxisome,0.9,216,0.0,0.0,0.0,0.0,0.0,0.0
+majority,M,Peroxisome,1.0,216,0.0,0.0,0.0,0.0,0.0,0.0
+majority,S,all,0.1,19129,0.2435569031313712,0.23749150504469652,0.24956871765382405,0.2435569031313712,0.23749150504469652,0.24956871765382405
+majority,S,all,0.2,19129,0.2435569031313712,0.23749150504469652,0.24956871765382405,0.2435569031313712,0.23749150504469652,0.24956871765382405
+majority,S,all,0.3,19129,0.2435569031313712,0.23749150504469652,0.24956871765382405,0.2435569031313712,0.23749150504469652,0.24956871765382405
+majority,S,all,0.4,19129,0.2435569031313712,0.23749150504469652,0.24956871765382405,0.2435569031313712,0.23749150504469652,0.24956871765382405
+majority,S,all,0.5,19129,0.2435569031313712,0.23749150504469652,0.24956871765382405,0.2435569031313712,0.23749150504469652,0.24956871765382405
+majority,S,all,0.6,19129,0.2435569031313712,0.23749150504469652,0.24956871765382405,0.2435569031313712,0.23749150504469652,0.24956871765382405
+majority,S,all,0.7,19129,0.2435569031313712,0.23749150504469652,0.24956871765382405,0.2435569031313712,0.23749150504469652,0.24956871765382405
+majority,S,all,0.8,19129,0.2435569031313712,0.23749150504469652,0.24956871765382405,0.2435569031313712,0.23749150504469652,0.24956871765382405
+majority,S,all,0.9,19129,0.2435569031313712,0.23749150504469652,0.24956871765382405,0.2435569031313712,0.23749150504469652,0.24956871765382405
+majority,S,all,1.0,19129,0.2435569031313712,0.23749150504469652,0.24956871765382405,0.2435569031313712,0.23749150504469652,0.24956871765382405
+majority,S,Cytoplasm,0.1,3776,0.0,0.0,0.0,0.0,0.0,0.0
+majority,S,Cytoplasm,0.2,3776,0.0,0.0,0.0,0.0,0.0,0.0
+majority,S,Cytoplasm,0.3,3776,0.0,0.0,0.0,0.0,0.0,0.0
+majority,S,Cytoplasm,0.4,3776,0.0,0.0,0.0,0.0,0.0,0.0
+majority,S,Cytoplasm,0.5,3776,0.0,0.0,0.0,0.0,0.0,0.0
+majority,S,Cytoplasm,0.6,3776,0.0,0.0,0.0,0.0,0.0,0.0
+majority,S,Cytoplasm,0.7,3776,0.0,0.0,0.0,0.0,0.0,0.0
+majority,S,Cytoplasm,0.8,3776,0.0,0.0,0.0,0.0,0.0,0.0
+majority,S,Cytoplasm,0.9,3776,0.0,0.0,0.0,0.0,0.0,0.0
+majority,S,Cytoplasm,1.0,3776,0.0,0.0,0.0,0.0,0.0,0.0
+majority,S,Nucleus,0.1,4659,1.0,1.0,1.0,1.0,1.0,1.0
+majority,S,Nucleus,0.2,4659,1.0,1.0,1.0,1.0,1.0,1.0
+majority,S,Nucleus,0.3,4659,1.0,1.0,1.0,1.0,1.0,1.0
+majority,S,Nucleus,0.4,4659,1.0,1.0,1.0,1.0,1.0,1.0
+majority,S,Nucleus,0.5,4659,1.0,1.0,1.0,1.0,1.0,1.0
+majority,S,Nucleus,0.6,4659,1.0,1.0,1.0,1.0,1.0,1.0
+majority,S,Nucleus,0.7,4659,1.0,1.0,1.0,1.0,1.0,1.0
+majority,S,Nucleus,0.8,4659,1.0,1.0,1.0,1.0,1.0,1.0
+majority,S,Nucleus,0.9,4659,1.0,1.0,1.0,1.0,1.0,1.0
+majority,S,Nucleus,1.0,4659,1.0,1.0,1.0,1.0,1.0,1.0
+majority,S,Extracellular,0.1,2808,0.0,0.0,0.0,0.0,0.0,0.0
+majority,S,Extracellular,0.2,2808,0.0,0.0,0.0,0.0,0.0,0.0
+majority,S,Extracellular,0.3,2808,0.0,0.0,0.0,0.0,0.0,0.0
+majority,S,Extracellular,0.4,2808,0.0,0.0,0.0,0.0,0.0,0.0
+majority,S,Extracellular,0.5,2808,0.0,0.0,0.0,0.0,0.0,0.0
+majority,S,Extracellular,0.6,2808,0.0,0.0,0.0,0.0,0.0,0.0
+majority,S,Extracellular,0.7,2808,0.0,0.0,0.0,0.0,0.0,0.0
+majority,S,Extracellular,0.8,2808,0.0,0.0,0.0,0.0,0.0,0.0
+majority,S,Extracellular,0.9,2808,0.0,0.0,0.0,0.0,0.0,0.0
+majority,S,Extracellular,1.0,2808,0.0,0.0,0.0,0.0,0.0,0.0
+majority,S,Cell membrane,0.1,2311,0.0,0.0,0.0,0.0,0.0,0.0
+majority,S,Cell membrane,0.2,2311,0.0,0.0,0.0,0.0,0.0,0.0
+majority,S,Cell membrane,0.3,2311,0.0,0.0,0.0,0.0,0.0,0.0
+majority,S,Cell membrane,0.4,2311,0.0,0.0,0.0,0.0,0.0,0.0
+majority,S,Cell membrane,0.5,2311,0.0,0.0,0.0,0.0,0.0,0.0
+majority,S,Cell membrane,0.6,2311,0.0,0.0,0.0,0.0,0.0,0.0
+majority,S,Cell membrane,0.7,2311,0.0,0.0,0.0,0.0,0.0,0.0
+majority,S,Cell membrane,0.8,2311,0.0,0.0,0.0,0.0,0.0,0.0
+majority,S,Cell membrane,0.9,2311,0.0,0.0,0.0,0.0,0.0,0.0
+majority,S,Cell membrane,1.0,2311,0.0,0.0,0.0,0.0,0.0,0.0
+majority,S,Mitochondrion,0.1,2010,0.0,0.0,0.0,0.0,0.0,0.0
+majority,S,Mitochondrion,0.2,2010,0.0,0.0,0.0,0.0,0.0,0.0
+majority,S,Mitochondrion,0.3,2010,0.0,0.0,0.0,0.0,0.0,0.0
+majority,S,Mitochondrion,0.4,2010,0.0,0.0,0.0,0.0,0.0,0.0
+majority,S,Mitochondrion,0.5,2010,0.0,0.0,0.0,0.0,0.0,0.0
+majority,S,Mitochondrion,0.6,2010,0.0,0.0,0.0,0.0,0.0,0.0
+majority,S,Mitochondrion,0.7,2010,0.0,0.0,0.0,0.0,0.0,0.0
+majority,S,Mitochondrion,0.8,2010,0.0,0.0,0.0,0.0,0.0,0.0
+majority,S,Mitochondrion,0.9,2010,0.0,0.0,0.0,0.0,0.0,0.0
+majority,S,Mitochondrion,1.0,2010,0.0,0.0,0.0,0.0,0.0,0.0
+majority,S,Plastid,0.1,908,0.0,0.0,0.0,0.0,0.0,0.0
+majority,S,Plastid,0.2,908,0.0,0.0,0.0,0.0,0.0,0.0
+majority,S,Plastid,0.3,908,0.0,0.0,0.0,0.0,0.0,0.0
+majority,S,Plastid,0.4,908,0.0,0.0,0.0,0.0,0.0,0.0
+majority,S,Plastid,0.5,908,0.0,0.0,0.0,0.0,0.0,0.0
+majority,S,Plastid,0.6,908,0.0,0.0,0.0,0.0,0.0,0.0
+majority,S,Plastid,0.7,908,0.0,0.0,0.0,0.0,0.0,0.0
+majority,S,Plastid,0.8,908,0.0,0.0,0.0,0.0,0.0,0.0
+majority,S,Plastid,0.9,908,0.0,0.0,0.0,0.0,0.0,0.0
+majority,S,Plastid,1.0,908,0.0,0.0,0.0,0.0,0.0,0.0
+majority,S,Endoplasmic reticulum,0.1,1246,0.0,0.0,0.0,0.0,0.0,0.0
+majority,S,Endoplasmic reticulum,0.2,1246,0.0,0.0,0.0,0.0,0.0,0.0
+majority,S,Endoplasmic reticulum,0.3,1246,0.0,0.0,0.0,0.0,0.0,0.0
+majority,S,Endoplasmic reticulum,0.4,1246,0.0,0.0,0.0,0.0,0.0,0.0
+majority,S,Endoplasmic reticulum,0.5,1246,0.0,0.0,0.0,0.0,0.0,0.0
+majority,S,Endoplasmic reticulum,0.6,1246,0.0,0.0,0.0,0.0,0.0,0.0
+majority,S,Endoplasmic reticulum,0.7,1246,0.0,0.0,0.0,0.0,0.0,0.0
+majority,S,Endoplasmic reticulum,0.8,1246,0.0,0.0,0.0,0.0,0.0,0.0
+majority,S,Endoplasmic reticulum,0.9,1246,0.0,0.0,0.0,0.0,0.0,0.0
+majority,S,Endoplasmic reticulum,1.0,1246,0.0,0.0,0.0,0.0,0.0,0.0
+majority,S,Lysosome/Vacuole,0.1,682,0.0,0.0,0.0,0.0,0.0,0.0
+majority,S,Lysosome/Vacuole,0.2,682,0.0,0.0,0.0,0.0,0.0,0.0
+majority,S,Lysosome/Vacuole,0.3,682,0.0,0.0,0.0,0.0,0.0,0.0
+majority,S,Lysosome/Vacuole,0.4,682,0.0,0.0,0.0,0.0,0.0,0.0
+majority,S,Lysosome/Vacuole,0.5,682,0.0,0.0,0.0,0.0,0.0,0.0
+majority,S,Lysosome/Vacuole,0.6,682,0.0,0.0,0.0,0.0,0.0,0.0
+majority,S,Lysosome/Vacuole,0.7,682,0.0,0.0,0.0,0.0,0.0,0.0
+majority,S,Lysosome/Vacuole,0.8,682,0.0,0.0,0.0,0.0,0.0,0.0
+majority,S,Lysosome/Vacuole,0.9,682,0.0,0.0,0.0,0.0,0.0,0.0
+majority,S,Lysosome/Vacuole,1.0,682,0.0,0.0,0.0,0.0,0.0,0.0
+majority,S,Golgi apparatus,0.1,513,0.0,0.0,0.0,0.0,0.0,0.0
+majority,S,Golgi apparatus,0.2,513,0.0,0.0,0.0,0.0,0.0,0.0
+majority,S,Golgi apparatus,0.3,513,0.0,0.0,0.0,0.0,0.0,0.0
+majority,S,Golgi apparatus,0.4,513,0.0,0.0,0.0,0.0,0.0,0.0
+majority,S,Golgi apparatus,0.5,513,0.0,0.0,0.0,0.0,0.0,0.0
+majority,S,Golgi apparatus,0.6,513,0.0,0.0,0.0,0.0,0.0,0.0
+majority,S,Golgi apparatus,0.7,513,0.0,0.0,0.0,0.0,0.0,0.0
+majority,S,Golgi apparatus,0.8,513,0.0,0.0,0.0,0.0,0.0,0.0
+majority,S,Golgi apparatus,0.9,513,0.0,0.0,0.0,0.0,0.0,0.0
+majority,S,Golgi apparatus,1.0,513,0.0,0.0,0.0,0.0,0.0,0.0
+majority,S,Peroxisome,0.1,216,0.0,0.0,0.0,0.0,0.0,0.0
+majority,S,Peroxisome,0.2,216,0.0,0.0,0.0,0.0,0.0,0.0
+majority,S,Peroxisome,0.3,216,0.0,0.0,0.0,0.0,0.0,0.0
+majority,S,Peroxisome,0.4,216,0.0,0.0,0.0,0.0,0.0,0.0
+majority,S,Peroxisome,0.5,216,0.0,0.0,0.0,0.0,0.0,0.0
+majority,S,Peroxisome,0.6,216,0.0,0.0,0.0,0.0,0.0,0.0
+majority,S,Peroxisome,0.7,216,0.0,0.0,0.0,0.0,0.0,0.0
+majority,S,Peroxisome,0.8,216,0.0,0.0,0.0,0.0,0.0,0.0
+majority,S,Peroxisome,0.9,216,0.0,0.0,0.0,0.0,0.0,0.0
+majority,S,Peroxisome,1.0,216,0.0,0.0,0.0,0.0,0.0,0.0
